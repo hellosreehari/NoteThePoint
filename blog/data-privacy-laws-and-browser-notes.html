@@ -104,6 +104,9 @@
         footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; gap: 16px; flex-wrap: wrap; }
         footer a { color: var(--text-muted); text-decoration: none; font-size: 11px; font-weight: 500; opacity: 0.8; }
         footer a:hover { color: var(--text-main); opacity: 1; }
+        @media (max-width: 768px) {
+            .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
+        }
     </style>
     <meta name="google-adsense-account" content="ca-pub-8713149607224836">
 </head>
@@ -141,7 +144,7 @@
             <p>In this article, we examine the hidden risks of cloud note storage and explain how the <strong>Local-First Software Movement</strong> restores true digital sovereignty to everyday users.</p>
 
             <!-- Responsive AdSense In-Article Ad Unit -->
-            <div style="margin: 32px 0; text-align: center;">
+            <div class="ad-desktop-only" style="margin: 32px 0; text-align: center;">
                 <ins class="adsbygoogle"
                      style="display:block; text-align:center;"
                      data-ad-layout="in-article"
@@ -149,7 +152,9 @@
                      data-ad-client="ca-pub-8713149607224836"
                      data-ad-slot="1419474208"></ins>
                 <script>
-                     (adsbygoogle = window.adsbygoogle || []).push({});
+                     if (!window.matchMedia('(max-width: 768px)').matches) {
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                     }
                 </script>
             </div>
 

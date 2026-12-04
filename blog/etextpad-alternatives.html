@@ -110,6 +110,9 @@
             .article-table { font-size: 12px; }
             .article-table th, .article-table td { padding: 8px 10px; }
         }
+        @media (max-width: 768px) {
+            .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
+        }
     </style>
     <meta name="google-adsense-account" content="ca-pub-8713149607224836">
 </head>
@@ -173,7 +176,9 @@
                      data-ad-client="ca-pub-8713149607224836"
                      data-ad-slot="1419474208"></ins>
                 <script>
-                     (adsbygoogle = window.adsbygoogle || []).push({});
+                     if (!window.matchMedia('(max-width: 768px)').matches) {
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                     }
                 </script>
             </div>
 

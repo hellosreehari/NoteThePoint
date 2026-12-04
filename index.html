@@ -1139,6 +1139,11 @@
                 display: none;
             }
 
+            /* Hide ad slots on mobile view */
+            .ad-container, .sidebar-ad-container, ins.adsbygoogle {
+                display: none !important;
+            }
+
             /* Toggle Logic Driven entirely by CSS when body class changes */
             body.mobile-editor-open .sidebar {
                 display: none;
@@ -1229,7 +1234,7 @@
 
     <!-- Sidebar Footer -->
     <div class="sidebar-footer">
-        <div style="margin-bottom: 16px;">
+        <div class="sidebar-ad-container" style="margin-bottom: 16px;">
             <!-- notethepoint-display-ad -->
             <ins class="adsbygoogle"
                  style="display:block"
@@ -1238,7 +1243,9 @@
                  data-ad-format="auto"
                  data-full-width-responsive="true"></ins>
             <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
+                 if (!window.matchMedia('(max-width: 768px)').matches) {
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                 }
             </script>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -1468,7 +1475,9 @@
                      data-ad-client="ca-pub-8713149607224836"
                      data-ad-slot="1419474208"></ins>
                 <script>
-                     (adsbygoogle = window.adsbygoogle || []).push({});
+                     if (!window.matchMedia('(max-width: 768px)').matches) {
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                     }
                 </script>
             </div>
 
