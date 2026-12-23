@@ -1,10 +1,16 @@
-const CACHE_NAME = 'notethepoint-v1';
+const CACHE_NAME = 'notethepoint-v2';
 const APP_SHELL = [
     '/',
     '/index.html',
     '/favicon.svg',
     '/manifest.json',
     '/404.html'
+];
+
+const CDN_ASSETS = [
+    'https://cdn.quilljs.com/1.3.6/quill.snow.css',
+    'https://cdn.quilljs.com/1.3.6/quill.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js'
 ];
 
 const CACHEABLE_CDN_HOSTS = [
@@ -23,9 +29,25 @@ const BYPASS_HOSTS = [
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then((cache) => cache.addAll(APP_SHELL))
-            .then(() => self.skipWaiting())
+        caches.open(CACHE_NAME).then(async (cache) => {
+            await Promise.allSettled(
+                APP_SHELL.map((url) =>
+                    fetch(url).then((res) => {
+                        if (res && res.ok) return cache.put(url, res);
+                    })
+                )
+            );
+            // Proactively warm critical editor CDN assets so offline reload works after visit #1
+            await Promise.allSettled(
+                CDN_ASSETS.map((url) =>
+                    fetch(url, { mode: 'cors' })
+                        .then((res) => {
+                            if (res && res.ok) return cache.put(url, res);
+                        })
+                        .catch(() => fetch(url, { mode: 'no-cors' }).then((res) => cache.put(url, res)))
+                )
+            );
+        }).then(() => self.skipWaiting())
     );
 });
 
@@ -64,7 +86,7 @@ self.addEventListener('fetch', (event) => {
                             }
                             return res;
                         })
-                        .catch(() => cached);
+                        .catch(() => cached || Response.error());
                     return cached || networkFetch;
                 })
             )
@@ -87,7 +109,7 @@ self.addEventListener('fetch', (event) => {
                     caches.match(req).then((cached) => {
                         if (cached) return cached;
                         if (req.mode === 'navigate') {
-                            return caches.match('/index.html');
+                            return caches.match('/index.html').then((fallback) => fallback || Response.error());
                         }
                         return Response.error();
                     })

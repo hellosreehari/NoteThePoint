@@ -16,25 +16,27 @@
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Markdown vs Rich Text: Which Is Better for Daily Note-Taking?",
-      "description": "Comprehensive evaluation of Markdown versus Rich Text for everyday productivity, note organization, and long-term document durability.",
-      "author": {
-        "@type": "Person",
-        "name": "Sreehari A",
-        "jobTitle": "Lead Developer",
-        "url": "https://notethepoint.online/about.html"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "NoteThePoint",
-        "url": "https://notethepoint.online"
-      },
-      "datePublished": "2026-03-01",
-      "dateModified": "2026-10-25"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Markdown vs Rich Text: Which Is Better for Daily Note-Taking?",
+  "description": "Comprehensive evaluation of Markdown versus Rich Text for everyday productivity, note organization, and long-term document durability.",
+  "author": {
+    "@type": "Person",
+    "name": "Sreehari A",
+    "jobTitle": "Lead Developer",
+    "url": "https://notethepoint.online/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoteThePoint",
+    "url": "https://notethepoint.online"
+  },
+  "datePublished": "2026-03-01",
+  "dateModified": "2026-10-25",
+  "image": "https://notethepoint.online/og-image.png",
+  "mainEntityOfPage": "https://notethepoint.online/blog/markdown-vs-rich-text-notepad.html"
+}
     </script>
     <style>
         :root {
@@ -109,6 +111,7 @@
         footer a:hover { color: var(--text-main); opacity: 1; }
         @media (max-width: 768px) {
             .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
+            .article-table, .comparison-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         }
     </style>
     <meta name="google-adsense-account" content="ca-pub-8713149607224836">
@@ -261,8 +264,9 @@
     </article>
     <script>
         function initTheme() {
-            const savedTheme = localStorage.getItem('minimalist_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('minimalist_theme'); } catch (e) {}
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.body.classList.add('dark-theme');
                 document.getElementById('moon-icon').style.display = 'none';
                 document.getElementById('sun-icon').style.display = 'block';
@@ -270,7 +274,7 @@
         }
         function toggleTheme() {
             const isDark = document.body.classList.toggle('dark-theme');
-            localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light');
+            try { localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light'); } catch (e) {}
             document.getElementById('moon-icon').style.display = isDark ? 'none' : 'block';
             document.getElementById('sun-icon').style.display = isDark ? 'block' : 'none';
         }

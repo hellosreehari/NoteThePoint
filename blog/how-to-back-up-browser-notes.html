@@ -11,35 +11,37 @@
     <meta property="og:title" content="How to Back Up Browser Notes: Complete IndexedDB Guide (2026)">
     <meta property="og:description" content="Learn how to safeguard, export, and back up browser-stored notes before clearing cache, upgrading your OS, or changing computers.">
     <meta property="og:url" content="https://notethepoint.online/blog/how-to-back-up-browser-notes.html">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://notethepoint.online/og-image.png">
     <meta name="google-adsense-account" content="ca-pub-8713149607224836">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713149607224836" crossorigin="anonymous"></script>
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "How to Back Up Browser Notes: Complete IndexedDB Guide (2026)",
-      "description": "A comprehensive practical guide to extracting, exporting, and archiving local-first browser notes.",
-      "author": {
-        "@type": "Person",
-        "name": "Sreehari A",
-        "jobTitle": "Lead Engineer & Privacy Advocate",
-        "url": "https://notethepoint.online/about.html"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "NoteThePoint",
-        "url": "https://notethepoint.online",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://notethepoint.online/favicon.svg"
-        }
-      },
-      "datePublished": "2026-02-22",
-      "dateModified": "2026-10-25",
-      "mainEntityOfPage": "https://notethepoint.online/blog/how-to-back-up-browser-notes.html"
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Back Up Browser Notes: Complete IndexedDB Guide (2026)",
+  "description": "A comprehensive practical guide to extracting, exporting, and archiving local-first browser notes.",
+  "author": {
+    "@type": "Person",
+    "name": "Sreehari A",
+    "jobTitle": "Lead Engineer & Privacy Advocate",
+    "url": "https://notethepoint.online/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoteThePoint",
+    "url": "https://notethepoint.online",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://notethepoint.online/favicon.svg"
     }
+  },
+  "datePublished": "2026-02-22",
+  "dateModified": "2026-10-25",
+  "mainEntityOfPage": "https://notethepoint.online/blog/how-to-back-up-browser-notes.html",
+  "image": "https://notethepoint.online/og-image.png"
+}
     </script>
     <style>
         :root { --bg-main: #ffffff; --bg-sidebar: #fafafa; --border-color: #f0f0f0; --text-main: #242424; --text-muted: #6b6b6b; --text-light: #d4d4d4; --accent-hover: #f5f5f5; --shadow-sm: 0 2px 8px -4px rgba(0,0,0,0.1); --btn-primary-bg: #242424; --btn-primary-text: #ffffff; --btn-primary-hover: #262626; --selection-bg: #e5e5e5; --selection-text: #171717; --font-sans: sohne, "Helvetica Neue", Helvetica, Arial, sans-serif; --font-serif: source-serif-pro, Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
@@ -90,6 +92,7 @@
         footer a:hover { color: var(--text-main); }
         @media (max-width: 768px) {
             .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
+            .article-table, .comparison-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         }
     </style>
 </head>
@@ -242,8 +245,9 @@
     </article>
     <script>
         function initTheme() {
-            const savedTheme = localStorage.getItem('minimalist_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('minimalist_theme'); } catch (e) {}
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.body.classList.add('dark-theme');
                 document.getElementById('moon-icon').style.display = 'none';
                 document.getElementById('sun-icon').style.display = 'block';
@@ -251,7 +255,7 @@
         }
         function toggleTheme() {
             const isDark = document.body.classList.toggle('dark-theme');
-            localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light');
+            try { localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light'); } catch (e) {}
             document.getElementById('moon-icon').style.display = isDark ? 'none' : 'block';
             document.getElementById('sun-icon').style.display = isDark ? 'block' : 'none';
         }

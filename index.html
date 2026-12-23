@@ -21,15 +21,22 @@
       // Helper function to delay opening a URL until a gtag event is sent.
       // Call it in response to an action that should navigate to a URL.
       function gtagSendEvent(url) {
+        var navigated = false;
         var callback = function () {
-          if (typeof url === 'string') {
+          if (!navigated && typeof url === 'string') {
+            navigated = true;
             window.location = url;
           }
         };
-        gtag('event', 'create_note_new', {
-          'event_callback': callback,
-          'event_timeout': 2000,
-        });
+        if (typeof gtag === 'function') {
+          gtag('event', 'create_note_new', {
+            'event_callback': callback,
+            'event_timeout': 2000,
+          });
+          setTimeout(callback, 2100);
+        } else {
+          callback();
+        }
         return false;
       }
     </script>
@@ -240,7 +247,8 @@
         body {
             font-family: var(--font-sans);
             height: 100vh;
-            width: 100vw;
+            height: 100dvh;
+            width: 100%;
             display: flex;
             overflow: hidden;
             color: var(--text-main);
@@ -740,7 +748,8 @@
             margin: 1.5em 0;
             font-size: 21px;
         }
-        .ql-editor a { color: #3b82f6; text-decoration: underline; cursor: pointer; }
+        .ql-editor a { color: #2563eb; text-decoration: underline; cursor: pointer; }
+        body.dark-theme .ql-editor a { color: #60a5fa; }
 
         /* --- Empty State --- */
         .empty-state {
@@ -1328,6 +1337,12 @@
                 display: none !important;
             }
 
+            .landing-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
             /* Toggle Logic Driven entirely by CSS when body class changes */
             body.mobile-editor-open .sidebar {
                 display: none;
@@ -1339,13 +1354,17 @@
 
         /* --- Print Rules --- */
         @media print {
-            body {
+            body, body.dark-theme {
+                --bg-main: #ffffff !important;
+                --bg-sidebar: #ffffff !important;
+                --text-main: #000000 !important;
+                --text-muted: #444444 !important;
                 height: auto !important;
                 overflow: visible !important;
                 background: white !important;
                 color: black !important;
             }
-            .sidebar, .editor-toolbar, .rich-toolbar, .editor-footer, .toast, .modal-overlay {
+            .sidebar, .editor-toolbar, .rich-toolbar, .editor-footer, .toast, .modal-overlay, .export-dropdown, .ad-container, ins.adsbygoogle {
                 display: none !important;
             }
             .editor-area, .active-note-view, .editor-content {
@@ -1361,14 +1380,18 @@
             .editor-title {
                 font-size: 24pt;
                 margin-bottom: 16pt;
-                color: black;
+                color: black !important;
+                background: transparent !important;
             }
-            .editor-body {
+            .editor-body, .ql-container.ql-snow, .ql-editor {
                 height: auto !important;
                 overflow: visible !important;
-                color: black;
+                color: black !important;
                 font-size: 12pt;
                 line-height: 1.5;
+            }
+            .ql-editor a {
+                color: #1d4ed8 !important;
             }
         }
     </style>
@@ -1385,7 +1408,7 @@
                 <button onclick="toggleSidebar()" class="icon-btn sidebar-close-btn" title="Collapse Sidebar" aria-label="Collapse Sidebar">
                     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
-                <h1 class="sidebar-title">notethepoint<span class="tld">.online</span></h1>
+                <span class="sidebar-title">notethepoint<span class="tld">.online</span></span>
             </div>
             <div style="display: flex; gap: 4px;">
                 <button onclick="toggleTheme()" class="icon-btn" title="Toggle Dark Mode" id="theme-btn" aria-label="Toggle Dark Mode">
@@ -1823,18 +1846,25 @@
     // --- Database Helpers ---
     async function loadData() {
         try {
-            const idbSaved = await localforage.getItem('minimalist_notes');
-            if (idbSaved) {
-                notes = idbSaved;
-                return;
+            if (typeof localforage !== 'undefined') {
+                const idbSaved = await localforage.getItem('minimalist_notes');
+                if (Array.isArray(idbSaved)) {
+                    notes = idbSaved.filter(n => n && typeof n === 'object' && typeof n.id === 'string');
+                    return;
+                }
             }
-            
+
             const legacySaved = localStorage.getItem('minimalist_notes');
             if (legacySaved) {
-                notes = JSON.parse(legacySaved);
-                await localforage.setItem('minimalist_notes', notes);
-                localStorage.removeItem('minimalist_notes');
-                return;
+                const parsed = JSON.parse(legacySaved);
+                if (Array.isArray(parsed)) {
+                    notes = parsed.filter(n => n && typeof n === 'object' && typeof n.id === 'string');
+                    if (typeof localforage !== 'undefined') {
+                        await localforage.setItem('minimalist_notes', notes);
+                        localStorage.removeItem('minimalist_notes');
+                    }
+                    return;
+                }
             }
         } catch (e) {
             console.warn("Local storage access blocked or failed. Using memory only.", e);
@@ -1849,6 +1879,14 @@
 
     function saveData() {
         try {
+            if (typeof localforage === 'undefined') {
+                try {
+                    localStorage.setItem('minimalist_notes', JSON.stringify(notes));
+                } catch (lsErr) {
+                    console.warn("Fallback localStorage save failed:", lsErr);
+                }
+                return;
+            }
             localforage.setItem('minimalist_notes', notes).then(() => {
                 const indicator = document.getElementById('save-indicator');
                 if (indicator) {
@@ -1909,6 +1947,7 @@
 
     function formatDate(timestamp) {
         const date = new Date(timestamp);
+        if (!Number.isFinite(date.getTime())) return '';
         const today = new Date();
         if (date.toDateString() === today.toDateString()) {
             return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1933,6 +1972,7 @@
     }
 
     function renderSidebar() {
+        const prevScrollTop = els.notesList.scrollTop;
         const filtered = getFilteredNotes();
 
         if (filtered.length === 0) {
@@ -1947,6 +1987,7 @@
         els.notesList.innerHTML = filtered.map(note => {
             const isActive = note.id === activeNoteId;
             const safeId = escapeHtml(note.id);
+            const safePreview = escapeHtml(stripHtml(note.content)) || 'No additional text';
 
             return `
                     <div data-note-id="${safeId}" class="note-item ${isActive ? 'active' : ''}">
@@ -1959,10 +2000,11 @@
                                 </button>
                             </div>
                         </div>
-                        <p class="note-preview">${stripHtml(note.content) || 'No additional text'}</p>
+                        <p class="note-preview">${safePreview}</p>
                     </div>
                 `;
         }).join('');
+        els.notesList.scrollTop = prevScrollTop;
     }
 
 
@@ -2103,10 +2145,15 @@
         document.getElementById('link-modal').style.display = 'none';
 
         if (url && savedSelectionRange && quill) {
-            quill.focus();
-            if (!/^https?:\/\//i.test(url) && !url.startsWith('mailto:')) {
-                url = 'http://' + url;
+            if (/^(javascript|data|vbscript):/i.test(url)) {
+                showToast("Unsupported link protocol");
+                savedSelectionRange = null;
+                return;
             }
+            if (!/^(https?:|mailto:)/i.test(url)) {
+                url = 'https://' + url;
+            }
+            quill.focus();
             if (savedSelectionRange.length === 0) {
                quill.insertText(savedSelectionRange.index, url, 'link', url);
                quill.setSelection(savedSelectionRange.index + url.length);
@@ -2216,9 +2263,11 @@
         if (node.nodeType === Node.TEXT_NODE) return node.textContent;
         if (node.nodeType !== Node.ELEMENT_NODE) return '';
         const tag = node.tagName.toLowerCase();
-        const children = Array.from(node.childNodes).map((child, idx) => {
+        let olIndex = 0;
+        const children = Array.from(node.childNodes).map((child) => {
             if (tag === 'ol' && child.nodeType === Node.ELEMENT_NODE && child.tagName.toLowerCase() === 'li') {
-                return `${idx + 1}. ${Array.from(child.childNodes).map(c => nodeToMarkdown(c)).join('').trim()}\n`;
+                olIndex++;
+                return `${olIndex}. ${Array.from(child.childNodes).map(c => nodeToMarkdown(c)).join('').trim()}\n`;
             }
             return nodeToMarkdown(child, tag);
         }).join('');
@@ -2286,7 +2335,8 @@
             downloadBlob(md, `${base}.md`, 'text/markdown;charset=utf-8');
             showToast("Downloaded as .md");
         } else if (format === 'html') {
-            const htmlDoc = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>${escapeHtml(titleText)}</title>\n<style>body{max-width:720px;margin:48px auto;padding:0 24px;font-family:Charter,Georgia,serif;font-size:19px;line-height:1.65;color:#242424;}h1{font-family:-apple-system,Helvetica,Arial,sans-serif;}</style>\n</head>\n<body>\n<h1>${escapeHtml(titleText)}</h1>\n${note.content || ''}\n</body>\n</html>\n`;
+            const safeBody = sanitizeImportedHtml(note.content || '');
+            const htmlDoc = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>${escapeHtml(titleText)}</title>\n<style>body{max-width:720px;margin:48px auto;padding:0 24px;font-family:Charter,Georgia,serif;font-size:19px;line-height:1.65;color:#242424;}h1{font-family:-apple-system,Helvetica,Arial,sans-serif;}</style>\n</head>\n<body>\n<h1>${escapeHtml(titleText)}</h1>\n${safeBody}\n</body>\n</html>\n`;
             downloadBlob(htmlDoc, `${base}.html`, 'text/html;charset=utf-8');
             showToast("Downloaded as .html");
         }
@@ -2348,24 +2398,26 @@
                 }
                 const existingIds = new Set(notes.map(n => n.id));
                 let added = 0;
+                let firstAddedId = null;
                 incoming.forEach(item => {
                     if (!item || typeof item !== 'object') return;
                     const id = (typeof item.id === 'string' && item.id && !existingIds.has(item.id))
                         ? item.id
                         : Date.now().toString() + Math.random().toString(36).substring(2);
                     existingIds.add(id);
+                    if (!firstAddedId) firstAddedId = id;
                     notes.push({
                         id,
                         title: typeof item.title === 'string' ? item.title : '',
                         content: sanitizeImportedHtml(typeof item.content === 'string' ? item.content : '<p><br></p>'),
-                        lastModified: typeof item.lastModified === 'number' ? item.lastModified : Date.now(),
+                        lastModified: (typeof item.lastModified === 'number' && Number.isFinite(item.lastModified)) ? item.lastModified : Date.now(),
                         pinned: !!item.pinned
                     });
                     added++;
                 });
                 if (added > 0) {
                     saveData();
-                    if (!activeNoteId) activeNoteId = notes[0].id;
+                    if (!activeNoteId) activeNoteId = firstAddedId;
                     renderSidebar();
                     renderEditor();
                 }
@@ -2391,7 +2443,7 @@
         const br = document.createElement("br");
         tempContainer.appendChild(br);
         const bodyContent = document.createElement("div");
-        bodyContent.innerHTML = note.content || '';
+        bodyContent.innerHTML = sanitizeImportedHtml(note.content || '');
         tempContainer.appendChild(bodyContent);
 
         const htmlContent = tempContainer.innerHTML;
@@ -2461,7 +2513,7 @@
             const content = (note.content || '').trim();
             const isContentEmpty = content === '' || content === '<p><br></p>' || content === '<p></p>';
 
-            if (note.title.trim() !== '' && !isContentEmpty && !note.hasBeenTracked) {
+            if ((note.title || '').trim() !== '' && !isContentEmpty && !note.hasBeenTracked) {
                 trackNoteEvent('create_note_new');
                 notes[noteIndex].hasBeenTracked = true;
             }
@@ -2531,8 +2583,11 @@
     });
     // --- Init ---
     function initTheme() {
-        const savedTheme = localStorage.getItem('minimalist_theme');
-        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        let savedTheme = null;
+        try {
+            savedTheme = localStorage.getItem('minimalist_theme');
+        } catch (e) {}
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.body.classList.add('dark-theme');
             document.getElementById('moon-icon').style.display = 'none';
             document.getElementById('sun-icon').style.display = 'block';
@@ -2541,12 +2596,18 @@
 
     window.toggleTheme = function() {
         const isDark = document.body.classList.toggle('dark-theme');
-        localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light');
+        try {
+            localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
         document.getElementById('moon-icon').style.display = isDark ? 'none' : 'block';
         document.getElementById('sun-icon').style.display = isDark ? 'block' : 'none';
     };
 
     function initQuill() {
+        if (typeof Quill === 'undefined') {
+            showToast("Editor library unavailable — check your connection");
+            return;
+        }
         quill = new Quill('#note-content', {
             theme: 'snow',
             placeholder: 'Start typing...',

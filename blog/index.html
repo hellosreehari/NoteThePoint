@@ -13,6 +13,7 @@
     <meta property="og:title" content="Blog & Technical Guides | NoteThePoint">
     <meta property="og:description" content="Guides, technical breakdowns, and comparisons on privacy-first note-taking, local storage, and distraction-free productivity.">
     <meta property="og:url" content="https://notethepoint.online/blog/">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://notethepoint.online/og-image.png">
     <script type="application/ld+json">
@@ -297,8 +298,9 @@
     </div>
     <script>
         function initTheme() {
-            const savedTheme = localStorage.getItem('minimalist_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('minimalist_theme'); } catch (e) {}
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.body.classList.add('dark-theme');
                 document.getElementById('moon-icon').style.display = 'none';
                 document.getElementById('sun-icon').style.display = 'block';
@@ -306,7 +308,7 @@
         }
         function toggleTheme() {
             const isDark = document.body.classList.toggle('dark-theme');
-            localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light');
+            try { localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light'); } catch (e) {}
             document.getElementById('moon-icon').style.display = isDark ? 'none' : 'block';
             document.getElementById('sun-icon').style.display = isDark ? 'block' : 'none';
         }

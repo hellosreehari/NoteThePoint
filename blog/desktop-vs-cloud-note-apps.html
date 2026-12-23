@@ -16,21 +16,27 @@
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Desktop vs. Cloud Note Apps vs. Browser Notepads: Security & Flexibility Compared",
-      "description": "Compare native desktop apps, centralized cloud workspaces, and local-first browser notepads across data privacy, vendor lock-in, portability, and offline reliability.",
-      "author": {
-        "@type": "Person",
-        "name": "Sreehari A",
-        "jobTitle": "Lead Developer",
-        "url": "https://notethepoint.online/about.html"
-      },
-      "datePublished": "2026-11-25",
-      "dateModified": "2026-11-25",
-      "publisher": { "@type": "Organization", "name": "NoteThePoint", "url": "https://notethepoint.online" }
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Desktop vs. Cloud Note Apps vs. Browser Notepads: Security & Flexibility Compared",
+  "description": "Compare native desktop apps, centralized cloud workspaces, and local-first browser notepads across data privacy, vendor lock-in, portability, and offline reliability.",
+  "author": {
+    "@type": "Person",
+    "name": "Sreehari A",
+    "jobTitle": "Lead Developer",
+    "url": "https://notethepoint.online/about.html"
+  },
+  "datePublished": "2026-11-25",
+  "dateModified": "2026-11-25",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoteThePoint",
+    "url": "https://notethepoint.online"
+  },
+  "image": "https://notethepoint.online/og-image.png",
+  "mainEntityOfPage": "https://notethepoint.online/blog/desktop-vs-cloud-note-apps.html"
+}
     </script>
     <style>
         :root {
@@ -114,6 +120,7 @@
         }
         @media (max-width: 768px) {
             .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
+            .article-table, .comparison-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         }
     </style>
     <meta name="google-adsense-account" content="ca-pub-8713149607224836">
@@ -277,8 +284,9 @@
     </article>
     <script>
         function initTheme() {
-            const savedTheme = localStorage.getItem('minimalist_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('minimalist_theme'); } catch (e) {}
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.body.classList.add('dark-theme');
                 document.getElementById('moon-icon').style.display = 'none';
                 document.getElementById('sun-icon').style.display = 'block';
@@ -286,7 +294,7 @@
         }
         function toggleTheme() {
             const isDark = document.body.classList.toggle('dark-theme');
-            localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light');
+            try { localStorage.setItem('minimalist_theme', isDark ? 'dark' : 'light'); } catch (e) {}
             document.getElementById('moon-icon').style.display = isDark ? 'none' : 'block';
             document.getElementById('sun-icon').style.display = isDark ? 'block' : 'none';
         }
