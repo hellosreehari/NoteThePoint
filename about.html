@@ -133,25 +133,26 @@
 
             <h2>Meet the Creator &amp; Engineering Philosophy</h2>
             <div class="author-box">
-                <h3>Sreehari A — Founder &amp; Lead Engineer</h3>
-                <p>Sreehari is a software engineer passionate about local-first software, web performance optimization, and privacy-respecting digital tools. With experience building scalable web architectures and frontend systems, he launched NoteThePoint as an open initiative to give users an instant, distraction-free scratchpad with zero tracking of notes.</p>
-                <p>Connect and follow development updates on <a href="https://github.com/hellosreehari/NoteThePoint" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                <h3>Sreehari A — Creator &amp; Lead Developer</h3>
+                <p>Sreehari is a software engineer focused on local-first software, web performance, and privacy-respecting utilities. He built and maintains NoteThePoint as an open-source browser notepad designed for fast, zero-login drafting without sending note text to remote servers.</p>
+                <p>Explore the source code or report feedback on <a href="https://github.com/hellosreehari/NoteThePoint" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
             </div>
 
-            <h2>Our Technical Architecture: Local-First &amp; Zero-Knowledge</h2>
-            <p>Traditional note applications store your personal writing on centralized cloud servers. This exposes notes to data leaks, corporate tracking, and accidental data mining. NoteThePoint uses a <strong>zero-knowledge, client-side architecture</strong>:</p>
+            <h2>Our Technical Architecture: Local-First &amp; Client-Side</h2>
+            <p>Traditional note applications store your personal writing on centralized cloud servers, exposing drafts to vendor breaches and account lockouts. NoteThePoint runs strictly on the client side:</p>
             <ul>
-                <li><strong>Browser IndexedDB Persistence:</strong> We leverage the browser's native IndexedDB storage engine via localForage. This eliminates the traditional 5MB LocalStorage limit and allows tens of thousands of notes to be stored reliably without touching an external server.</li>
-                <li><strong>No Login Wall:</strong> You never have to log in. The moment you open the URL, your session is ready in milliseconds.</li>
-                <li><strong>Complete Offline Operation:</strong> Even if your internet connection disconnects, NoteThePoint continues to edit, format, and save your notes without error.</li>
+                <li><strong>Browser IndexedDB Persistence:</strong> Notes save locally via the browser's IndexedDB engine (through localForage), avoiding the 5 MB <code>localStorage</code> ceiling without requiring a backend database.</li>
+                <li><strong>True Offline PWA Support:</strong> A registered Service Worker caches the core app shell and editor libraries after your first visit, so NoteThePoint reloads and saves reliably even without an internet connection.</li>
+                <li><strong>Portable Export &amp; Backup:</strong> Download individual notes as <code>.txt</code>, Markdown (<code>.md</code>), or standalone <code>.html</code>, print cleanly to PDF, or export and restore your full notebook via JSON backups.</li>
+                <li><strong>No Login Wall:</strong> Start typing immediately—pin active notes, search with <code>Ctrl/Cmd+K</code>, and create notes with <code>Alt+N</code>.</li>
             </ul>
 
-            <h2>Editorial Standards &amp; Content Integrity</h2>
-            <p>Our companion publication at <a href="/blog/">NoteThePoint Blog</a> produces in-depth guides, technical tutorials, and comparative evaluations covering modern productivity, storage architecture, and data privacy. To maintain the highest quality for our readers:</p>
+            <h2>Editorial Standards &amp; Content Transparency</h2>
+            <p>Our companion publication at <a href="/blog/">NoteThePoint Blog</a> publishes practical guides on browser storage, privacy architecture, note-taking workflows, and tool comparisons:</p>
             <ul>
-                <li><strong>Authentic Research:</strong> Every article is researched and written by human software engineers and productivity specialists. We do not publish auto-generated, low-effort synthetic filler.</li>
-                <li><strong>Hands-On Testing:</strong> When reviewing note apps or storage models, we perform real-world benchmark tests measuring launch latency, memory footprint, and data recovery resilience.</li>
-                <li><strong>Ongoing Maintenance:</strong> We routinely audit our guides to ensure all technical advice, code examples, and security recommendations remain up-to-date with current web standards.</li>
+                <li><strong>Honest Scope:</strong> Guides are written and reviewed by Sreehari A from hands-on web development experience with clear trade-offs—we explicitly note where cloud-synced tools outperform local browser storage.</li>
+                <li><strong>Verifiable Claims:</strong> Storage behaviors, export formats, and privacy characteristics reflect the actual implementation in our public GitHub repository and can be checked directly in browser DevTools.</li>
+                <li><strong>Ongoing Maintenance:</strong> Articles, read times, and technical details are audited and updated as features or browser standards evolve.</li>
             </ul>
 
             <h2>Frequently Asked Questions</h2>
@@ -163,7 +164,7 @@
             <p>Your notes are saved in your local browser profile inside your device's <strong>IndexedDB</strong> storage. They live directly on your hard drive or phone memory, never on our servers.</p>
 
             <h3>What happens if I clear my browser history or site data?</h3>
-            <p>If you perform a full browser wipe that includes "Cookies and other site data" or offline storage, your notes will be erased. We strongly advise using the one-click "Copy to Clipboard" utility or printing your notes to PDF for permanent offline archiving.</p>
+            <p>If you perform a full browser wipe that includes "Cookies and other site data" or offline storage, your notes will be erased. Use the built-in <strong>Backup JSON</strong> button or export important notes as <code>.txt</code>, <code>.md</code>, <code>.html</code>, or PDF before clearing your browser data.</p>
 
             <h3>Can I sync my notes across multiple devices?</h3>
             <p>Because NoteThePoint intentionally operates without a backend database or user accounts, automatic cross-device syncing does not occur. This deliberate design decision guarantees complete data isolation and immediate speed.</p>

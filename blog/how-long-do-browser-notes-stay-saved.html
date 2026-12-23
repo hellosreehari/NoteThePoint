@@ -28,7 +28,7 @@
         "url": "https://notethepoint.online/about.html"
       },
       "datePublished": "2026-11-25",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-23",
       "publisher": { "@type": "Organization", "name": "NoteThePoint", "url": "https://notethepoint.online" }
     }
     </script>
@@ -92,7 +92,10 @@
         .article-table th, .article-table td { border: 1px solid var(--border-color); padding: 12px 14px; text-align: left; }
         .article-table th { background: var(--bg-sidebar); font-weight: 600; }
         .highlight-card { background: var(--bg-sidebar); border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 18px 20px; margin: 1.8em 0; font-family: var(--font-sans); font-size: 15px; line-height: 1.55; }
-        .ad-container { margin: 36px 0; text-align: center; overflow: hidden; min-height: 90px; background: var(--bg-sidebar); border: 1px dashed var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .ad-container { margin: 32px 0; text-align: center; overflow: hidden; }
+        .ad-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: block; opacity: 0.7; }
+        .ad-container:has(ins[data-ad-status="unfilled"]), .ad-container:has(ins:empty) { margin: 0; }
+        .ad-container:has(ins[data-ad-status="unfilled"]) .ad-label, .ad-container:has(ins:empty) .ad-label { display: none; }
         .cta-box { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 10px; padding: 28px; margin: 2.5em 0; text-align: center; font-family: var(--font-sans); }
         .cta-box h3 { margin-top: 0; margin-bottom: 10px; font-size: 20px; }
         .cta-box p { font-size: 15px; color: var(--text-muted); margin-bottom: 18px; }
@@ -136,7 +139,7 @@
             <span>&bull;</span>
             <span class="article-author">By <a href="../about.html" style="color: var(--text-muted); text-decoration: none; font-weight: 500;">Sreehari A</a></span>
             <span>&bull;</span>
-            <span>7 min read</span>
+            <span>4 min read</span>
         </div>
         <h1 class="article-title">How Long Do Browser Notes Stay Saved? Storage Limits &amp; Eviction Explained</h1>
 
@@ -156,12 +159,32 @@
             </ol>
 
             <div class="highlight-card">
-                <strong>Safari Tip:</strong> If you rely on Safari for long-term browser notes on an iPhone or Mac, visit your saved notepad at least once a week—or add NoteThePoint to your iOS Home Screen—and periodically back up critical notes using Copy to Clipboard or Print to PDF.
+                <strong>Safari Tip:</strong> If you rely on Safari for long-term browser notes on an iPhone or Mac, visit your saved notepad at least once a week—or add NoteThePoint to your iOS Home Screen—and periodically back up critical notes using Backup JSON, Markdown export, or Print to PDF.
             </div>
+
+            <figure class="article-diagram" style="margin: 2em 0; padding: 20px; background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 10px;">
+                <svg viewBox="0 0 640 160" role="img" aria-label="Browser persistence timeline comparing Incognito session, Safari 7-day ITP inactivity, and normal desktop Chrome Firefox Edge storage" style="width:100%;height:auto;display:block;">
+                    <g font-family="system-ui, sans-serif">
+                        <text x="16" y="24" font-size="11" font-weight="700" fill="var(--text-main)">HOW LONG INDEXEDDB NOTES PERSIST BY BROWSER CONTEXT</text>
+                        <text x="16" y="58" font-size="12" font-weight="600" fill="var(--text-main)">Incognito / Private</text>
+                        <rect x="170" y="44" width="60" height="20" rx="4" fill="#ef4444"/>
+                        <text x="240" y="58" font-size="11" fill="var(--text-muted)">Wiped when private window closes</text>
+
+                        <text x="16" y="96" font-size="12" font-weight="600" fill="var(--text-main)">Safari (no visits)</text>
+                        <rect x="170" y="82" width="160" height="20" rx="4" fill="#f59e0b"/>
+                        <text x="340" y="96" font-size="11" fill="var(--text-muted)">Up to 7 days of inactivity (ITP cap)</text>
+
+                        <text x="16" y="134" font-size="12" font-weight="600" fill="var(--text-main)">Chrome / Edge / FF</text>
+                        <rect x="170" y="120" width="445" height="20" rx="4" fill="#10b981"/>
+                        <text x="182" y="134" font-size="11" font-weight="700" fill="#ffffff">Indefinite until site data cleared or severe disk pressure</text>
+                    </g>
+                </svg>
+                <figcaption style="margin-top: 12px; font-family: var(--font-sans); font-size: 13px; color: var(--text-muted); text-align: center;">Figure 1: IndexedDB has no built-in expiry timer; retention depends on browser mode and OS storage pressure.</figcaption>
+            </figure>
 
             <!-- Responsive AdSense In-Article Ad Unit -->
             <div class="ad-container">
-                <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Advertisement</span>
+                <span class="ad-label">Advertisement</span>
                 <ins class="adsbygoogle"
                      style="display:block; text-align:center;"
                      data-ad-layout="in-article"

@@ -1,0 +1,18 @@
+{
+  "name": "NoteThePoint — Free Online Notepad",
+  "short_name": "NoteThePoint",
+  "description": "Fast, private, no-login browser notepad with rich text editing, dark mode, export/backup, and offline IndexedDB storage.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#242424",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

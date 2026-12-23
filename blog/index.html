@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="In-depth guides, technical analyses, and strategies on privacy-first note-taking, local-first web storage, and distraction-free productivity from NoteThePoint.">
+    <meta name="description" content="Guides, technical breakdowns, and comparisons on privacy-first note-taking, browser IndexedDB storage, offline web apps, and distraction-free productivity from NoteThePoint.">
     <meta name="theme-color" content="#242424">
     <link rel="canonical" href="https://notethepoint.online/blog/">
-    <title>Blog & Technical Guides | NoteThePoint</title>
+    <title>Blog &amp; Technical Guides | NoteThePoint</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <meta property="og:title" content="Blog & Technical Guides | NoteThePoint">
-    <meta property="og:description" content="In-depth guides, technical analyses, and strategies on privacy-first note-taking, local storage, and distraction-free productivity.">
+    <meta property="og:description" content="Guides, technical breakdowns, and comparisons on privacy-first note-taking, local storage, and distraction-free productivity.">
     <meta property="og:url" content="https://notethepoint.online/blog/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://notethepoint.online/og-image.png">
@@ -28,7 +28,7 @@
             --note-title-color: #171717;
             --btn-primary-bg: #242424;
             --btn-primary-text: #ffffff;
-            --btn-primary-hover: #262626;
+            --btn-primary-hover: #3b3b3b;
             --selection-bg: #e5e5e5;
             --selection-text: #171717;
             --font-sans: sohne, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -51,205 +51,43 @@
             --selection-text: #ffffff;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: var(--font-sans);
-            background: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            line-height: 1.6;
-        }
-        ::selection {
-            background: var(--selection-bg);
-            color: var(--selection-text);
-        }
-        .blog-container {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 48px 24px;
-        }
-        .blog-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 48px;
-        }
-        .blog-logo {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            color: var(--text-main);
-            text-decoration: none;
-        }
+        body { font-family: var(--font-sans); background: var(--bg-main); color: var(--text-main); min-height: 100vh; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+        ::selection { background: var(--selection-bg); color: var(--selection-text); }
+        .blog-container { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+        .blog-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+        .blog-logo { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: var(--text-main); text-decoration: none; }
         .blog-logo .tld { color: var(--text-muted); font-weight: 400; }
-        .blog-nav {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-        .blog-nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
+        .blog-nav { display: flex; gap: 16px; align-items: center; }
+        .blog-nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
         .blog-nav a:hover { color: var(--text-main); }
-        .blog-nav .cta {
-            background: var(--btn-primary-bg);
-            color: var(--btn-primary-text);
-            padding: 8px 16px;
-            border-radius: 99px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        .blog-nav .cta:hover {
-            background: var(--btn-primary-hover);
-        }
-        .icon-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            padding: 4px;
-            border-radius: 6px;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .icon-btn:hover {
-            color: var(--text-main);
-            background: var(--accent-hover);
-        }
-        .blog-title {
-            font-size: 42px;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            margin-bottom: 12px;
-        }
-        .blog-intro {
-            font-size: 18px;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin-bottom: 40px;
-        }
-        .categories-nav {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 32px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-color);
-            overflow-x: auto;
-        }
-        .cat-pill {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            background: var(--bg-sidebar);
-            border: 1px solid var(--border-color);
-            padding: 6px 14px;
-            border-radius: 99px;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .cat-pill:hover, .cat-pill.active {
-            color: var(--text-main);
-            background: var(--accent-hover);
-            border-color: var(--text-muted);
-        }
-        .post-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .post-card {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            padding: 20px 24px;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            background: var(--bg-main);
-            transition: all 0.2s ease;
-        }
-        .post-card:hover {
-            background: var(--bg-sidebar);
-            border-color: #3b82f6;
-            box-shadow: var(--shadow-sm);
-            transform: translateY(-1px);
-        }
-        .post-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--text-light);
-            margin-bottom: 8px;
-        }
-        .post-tag {
-            color: #2563eb;
-            font-weight: 700;
-        }
-        body.dark-theme .post-tag {
-            color: #60a5fa;
-        }
-        .post-title {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            line-height: 1.35;
-            color: var(--note-title-color);
-            letter-spacing: -0.01em;
-        }
-        .post-card:hover .post-title {
-            color: #2563eb;
-        }
-        body.dark-theme .post-card:hover .post-title {
-            color: #60a5fa;
-        }
-        .post-excerpt {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.55;
-            font-family: var(--font-sans);
-        }
-        .ad-container {
-            margin: 28px 0;
-            text-align: center;
-            overflow: hidden;
-            min-height: 90px;
-            background: var(--bg-sidebar);
-            border: 1px dashed var(--border-color);
-            border-radius: 8px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        footer {
-            margin-top: 64px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        footer a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 500;
-        }
-        footer a:hover {
-            color: var(--text-main);
-        }
-        @media (max-width: 768px) {
-            .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
-        }
+        .blog-nav .cta { background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 500; }
+        .blog-nav .cta:hover { background: var(--btn-primary-hover); }
+        .icon-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 6px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .icon-btn:hover { color: var(--text-main); background: var(--accent-hover); }
+        .blog-title { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+        .blog-intro { font-size: 18px; color: var(--text-muted); line-height: 1.6; margin-bottom: 28px; }
+        .blog-search-wrap { margin-bottom: 18px; }
+        .blog-search { width: 100%; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-sidebar); color: var(--text-main); font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+        .blog-search:focus { border-color: #2563eb; }
+        .categories-nav { display: flex; gap: 10px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+        .cat-pill { font-size: 12px; font-weight: 600; color: var(--text-muted); background: var(--bg-sidebar); border: 1px solid var(--border-color); padding: 6px 14px; border-radius: 99px; white-space: nowrap; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+        .cat-pill:hover, .cat-pill.active { color: var(--btn-primary-text); background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); }
+        .results-count { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+        .post-list { display: flex; flex-direction: column; gap: 12px; }
+        .post-card { display: block; text-decoration: none; color: inherit; padding: 20px 24px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-main); transition: all 0.2s ease; }
+        .post-card:hover { background: var(--bg-sidebar); border-color: #3b82f6; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+        .post-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; flex-wrap: wrap; }
+        .post-tag { color: #2563eb; font-weight: 700; }
+        body.dark-theme .post-tag { color: #60a5fa; }
+        .post-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; color: var(--note-title-color); letter-spacing: -0.01em; }
+        .post-card:hover .post-title { color: #2563eb; }
+        body.dark-theme .post-card:hover .post-title { color: #60a5fa; }
+        .post-excerpt { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+        .empty-results { padding: 36px 24px; text-align: center; color: var(--text-muted); font-size: 15px; border: 1px solid var(--border-color); border-radius: 12px; display: none; }
+        footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; gap: 20px; flex-wrap: wrap; }
+        footer a { color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 500; }
+        footer a:hover { color: var(--text-main); }
+        @media (max-width: 600px) { .blog-title { font-size: 32px; } }
     </style>
 </head>
 <body>
@@ -268,204 +106,173 @@
             </nav>
         </header>
 
-        <h1 class="blog-title">Articles & Engineering Guides</h1>
-        <p class="blog-intro">Original deep-dives, architectural breakdowns, and cognitive productivity frameworks curated by the NoteThePoint team.</p>
+        <h1 class="blog-title">Articles &amp; Engineering Guides</h1>
+        <p class="blog-intro">Practical guides, browser-storage breakdowns, and honest tool comparisons written and maintained by Sreehari A for NoteThePoint.</p>
 
-        <div class="categories-nav">
-            <span class="cat-pill active">All Topics</span>
-            <span class="cat-pill">Privacy & Architecture</span>
-            <span class="cat-pill">Note-Taking Systems</span>
-            <span class="cat-pill">Productivity Science</span>
+        <div class="blog-search-wrap">
+            <input type="search" id="blog-search" class="blog-search" placeholder="Filter articles by title or topic (e.g., IndexedDB, eTextPad, GDPR, Cornell)..." aria-label="Filter articles">
         </div>
 
-        <div class="post-list">
-            <!-- eTextPad Review 2026 -->
-            <a href="etextpad-review-2026.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Reviews</span> • November 2026 • 8 Min Read</div>
-                <h2 class="post-title">eTextPad Review (2026): Features, Shareable Links, Pros & Cons</h2>
-                <p class="post-excerpt">Hands-on breakdown of eTextPad.com: how its free cloud text sharing, syntax highlighting, and password-protected links work, plus privacy trade-offs vs. local browser notepads.</p>
-            </a>
+        <div class="categories-nav" role="tablist" aria-label="Filter articles by category">
+            <button type="button" class="cat-pill active" data-filter="all" role="tab" aria-selected="true">All Topics</button>
+            <button type="button" class="cat-pill" data-filter="privacy" role="tab" aria-selected="false">Privacy &amp; Security</button>
+            <button type="button" class="cat-pill" data-filter="storage" role="tab" aria-selected="false">Architecture &amp; Storage</button>
+            <button type="button" class="cat-pill" data-filter="reviews" role="tab" aria-selected="false">Reviews &amp; Comparisons</button>
+            <button type="button" class="cat-pill" data-filter="productivity" role="tab" aria-selected="false">Productivity &amp; Learning</button>
+        </div>
 
-            <!-- eTextPad Alternatives -->
-            <a href="etextpad-alternatives.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Reviews</span> • November 2026 • 9 Min Read</div>
-                <h2 class="post-title">5 Best eTextPad Alternatives for Sharing and Saving Text Online</h2>
-                <p class="post-excerpt">Looking for an eTextPad alternative? Compare NoteThePoint, Pastebin, PrivateBin, Rentry.co, and Simplenote for private notes and instant text sharing.</p>
-            </a>
+        <div id="results-count" class="results-count">Showing 24 articles</div>
 
-            <!-- What Is IndexedDB -->
-            <a href="what-is-indexeddb-browser-database.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Architecture</span> • November 2026 • 8 Min Read</div>
+        <div class="post-list" id="post-list">
+            <a href="what-is-indexeddb-browser-database.html" class="post-card" data-category="storage">
+                <div class="post-meta"><span class="post-tag">Architecture</span> &bull; Nov 2026 (Updated Dec 2026) &bull; 5 min read</div>
                 <h2 class="post-title">What Is IndexedDB? How Web Browser Databases Work</h2>
-                <p class="post-excerpt">A practical guide to web browser databases: how IndexedDB compares with cookies and localStorage, how to inspect it in DevTools, and why local-first apps use it.</p>
+                <p class="post-excerpt">A practical guide to web browser databases: how IndexedDB compares with cookies and localStorage, visual capacity chart, DevTools inspection steps, and offline use.</p>
             </a>
 
-            <!-- Desktop vs Cloud vs Browser Note Apps -->
-            <a href="desktop-vs-cloud-note-apps.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Comparison</span> • November 2026 • 8 Min Read</div>
-                <h2 class="post-title">Desktop vs. Cloud Note Apps vs. Browser Notepads: Security & Flexibility Compared</h2>
+            <a href="how-long-do-browser-notes-stay-saved.html" class="post-card" data-category="storage">
+                <div class="post-meta"><span class="post-tag">Storage</span> &bull; Nov 2026 (Updated Dec 2026) &bull; 4 min read</div>
+                <h2 class="post-title">How Long Do Browser Notes Stay Saved? Storage Limits &amp; Eviction Explained</h2>
+                <p class="post-excerpt">Understand Chrome, Edge, Firefox, and Safari ITP retention rules for IndexedDB storage, visual persistence timeline, and safe backup habits.</p>
+            </a>
+
+            <a href="best-free-online-notepad-2026.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Reviews</span> &bull; Feb 2026 (Updated Dec 2026) &bull; 4 min read</div>
+                <h2 class="post-title">Best Free Online Notepad in 2026: Honest Comparison &amp; Evaluation</h2>
+                <p class="post-excerpt">Compare NoteThePoint, PrivateBin, eTextPad, Simplenote, Standard Notes, Google Keep, and Notion across privacy, offline reload, and export formats.</p>
+            </a>
+
+            <a href="data-privacy-laws-and-browser-notes.html" class="post-card" data-category="privacy">
+                <div class="post-meta"><span class="post-tag">Privacy</span> &bull; Mar 2026 (Updated Dec 2026) &bull; 3 min read</div>
+                <h2 class="post-title">Data Privacy Laws &amp; Browser Notes: GDPR, CCPA &amp; Local-First Design</h2>
+                <p class="post-excerpt">Compare cloud SaaS processor obligations against client-side browser storage under GDPR Articles 5, 17, and 25 and CCPA/CPRA, with a data-flow diagram.</p>
+            </a>
+
+            <a href="student-note-taking-strategies-digital-age.html" class="post-card" data-category="productivity">
+                <div class="post-meta"><span class="post-tag">Learning</span> &bull; Mar 2026 (Updated Dec 2026) &bull; 3 min read</div>
+                <h2 class="post-title">Student Note-Taking Strategies: Cornell, Outlining &amp; Zettelkasten</h2>
+                <p class="post-excerpt">Apply Cornell, Outlining, and Zettelkasten inside a minimal offline browser notepad—complete with layout diagram, worked lecture example, and review schedule.</p>
+            </a>
+
+            <a href="distraction-free-writing-guide.html" class="post-card" data-category="productivity">
+                <div class="post-meta"><span class="post-tag">Focus</span> &bull; Mar 2026 (Updated Dec 2026) &bull; 3 min read</div>
+                <h2 class="post-title">The Science of Distraction-Free Writing: Cognitive Load &amp; Setup Guide</h2>
+                <p class="post-excerpt">Reduce extraneous cognitive load and eye fatigue using typography ergonomics and a practical five-minute browser and OS focus setup checklist.</p>
+            </a>
+
+            <a href="how-to-organize-unstructured-notes.html" class="post-card" data-category="productivity">
+                <div class="post-meta"><span class="post-tag">Workflows</span> &bull; Mar 2026 (Updated Dec 2026) &bull; 3 min read</div>
+                <h2 class="post-title">How to Organize Unstructured Notes: Templates &amp; Triage Workflow</h2>
+                <p class="post-excerpt">Turn raw scratchpads into searchable knowledge with predictable title prefixes, a copy-paste daily log template, triage diagram, and Friday cleanup checklist.</p>
+            </a>
+
+            <a href="faster-than-notion-no-sign-in.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Comparison</span> &bull; Feb 2026 (Updated Dec 2026) &bull; 3 min read</div>
+                <h2 class="post-title">Faster Than Notion: When a Lightweight No-Sign-In Notepad Wins</h2>
+                <p class="post-excerpt">Compare 6-step account-gated workspace hydration against a 2-step offline browser scratchpad, and see how to pair both tools cleanly.</p>
+            </a>
+
+            <a href="why-notes-shouldnt-need-account.html" class="post-card" data-category="privacy">
+                <div class="post-meta"><span class="post-tag">Privacy</span> &bull; Feb 2026 (Updated Dec 2026) &bull; 3 min read</div>
+                <h2 class="post-title">Why Your Notes Shouldn't Need an Account: Threat Model &amp; Guide</h2>
+                <p class="post-excerpt">Analyze credential leaks, metadata linkage, vendor lock-ins, and shared-computer exposure—plus a practical rule of thumb for when accounts make sense.</p>
+            </a>
+
+            <a href="etextpad-review-2026.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Reviews</span> &bull; Nov 2026 &bull; 5 min read</div>
+                <h2 class="post-title">eTextPad Review (2026): Features, Shareable Links, Pros &amp; Cons</h2>
+                <p class="post-excerpt">Hands-on breakdown of eTextPad.com: how its free cloud text sharing, syntax highlighting, and password-protected links work, plus trade-offs vs. local browser notepads.</p>
+            </a>
+
+            <a href="etextpad-alternatives.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Reviews</span> &bull; Nov 2026 &bull; 8 min read</div>
+                <h2 class="post-title">5 Best eTextPad Alternatives for Sharing and Saving Text Online</h2>
+                <p class="post-excerpt">Compare NoteThePoint, Pastebin, PrivateBin, Rentry.co, and Simplenote for private notes, Markdown publishing, and encrypted text sharing.</p>
+            </a>
+
+            <a href="desktop-vs-cloud-note-apps.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Comparison</span> &bull; Nov 2026 &bull; 4 min read</div>
+                <h2 class="post-title">Desktop vs. Cloud Note Apps vs. Browser Notepads: Security &amp; Flexibility Compared</h2>
                 <p class="post-excerpt">Compare installed desktop note tools, centralized cloud workspaces, and local-first browser notepads across attack surface, GDPR isolation, and offline reliability.</p>
             </a>
 
-            <!-- How Long Do Browser Notes Stay Saved -->
-            <a href="how-long-do-browser-notes-stay-saved.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Storage</span> • November 2026 • 7 Min Read</div>
-                <h2 class="post-title">How Long Do Browser Notes Stay Saved? Storage Limits & Eviction Explained</h2>
-                <p class="post-excerpt">Understand Chrome, Edge, Firefox, and Safari ITP retention rules for IndexedDB storage, disk quota limits, and simple habits to keep local notes safe.</p>
-            </a>
-
-            <!-- Free Note-Taking Websites -->
-            <a href="free-note-taking-websites.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Reviews</span> • November 2026 • 8 Min Read</div>
+            <a href="free-note-taking-websites.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Reviews</span> &bull; Nov 2026 &bull; 8 min read</div>
                 <h2 class="post-title">7 Free Note-Taking Websites You Can Use Instantly</h2>
                 <p class="post-excerpt">Discover seven free note-taking websites you can start typing in immediately—comparing privacy-first browser notepads with cloud workspaces like Keep and Notion.</p>
             </a>
 
-            <!-- Is Online Notepad Private -->
-            <a href="is-online-notepad-private.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Security</span> • November 2026 • 8 Min Read</div>
+            <a href="is-online-notepad-private.html" class="post-card" data-category="privacy">
+                <div class="post-meta"><span class="post-tag">Security</span> &bull; Nov 2026 &bull; 8 min read</div>
                 <h2 class="post-title">Is Your Online Notepad Really Private? A Security Checklist</h2>
                 <p class="post-excerpt">A 7-point security checklist for evaluating online notepads on local storage, accounts, note-content tracking, encryption, and offline independence.</p>
             </a>
 
-            <!-- Online Notepad No Download -->
-            <a href="online-notepad-no-download.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Productivity</span> • November 2026 • 7 Min Read</div>
+            <a href="online-notepad-no-download.html" class="post-card" data-category="productivity">
+                <div class="post-meta"><span class="post-tag">Productivity</span> &bull; Nov 2026 &bull; 8 min read</div>
                 <h2 class="post-title">Online Notepad: No Download, No Login, No Installation</h2>
                 <p class="post-excerpt">Skip onboarding friction and account walls. Learn how zero-install browser notepads deliver instant writing with local privacy across any OS.</p>
             </a>
 
-            <!-- Quick Notes Online -->
-            <a href="quick-notes-online.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Productivity</span> • November 2026 • 7 Min Read</div>
+            <a href="quick-notes-online.html" class="post-card" data-category="productivity">
+                <div class="post-meta"><span class="post-tag">Productivity</span> &bull; Nov 2026 &bull; 8 min read</div>
                 <h2 class="post-title">Quick Notes Online: The Fastest Way to Capture Ideas</h2>
                 <p class="post-excerpt">Master the 7-second capture window using fast browser scratchpads—zero startup delay, automatic IndexedDB saving, and keyboard-friendly workflows.</p>
             </a>
 
-            <!-- Where Does Google Keep Store Notes -->
-            <a href="where-does-google-keep-store-notes.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Storage</span> • November 2026 • 8 Min Read</div>
+            <a href="where-does-google-keep-store-notes.html" class="post-card" data-category="storage">
+                <div class="post-meta"><span class="post-tag">Storage</span> &bull; Nov 2026 &bull; 7 min read</div>
                 <h2 class="post-title">Where Does Google Keep Store Your Notes?</h2>
                 <p class="post-excerpt">See where Google Keep, Apple Notes, Notion, and OneNote keep your writing—and how browser-based IndexedDB offers a local-only alternative.</p>
             </a>
 
-            <!-- 0. eTextPad vs NoteThePoint Comparison -->
-            <a href="etextpad-vs-notethepoint-comparison.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Comparison</span> • November 2026 • 8 Min Read</div>
+            <a href="etextpad-vs-notethepoint-comparison.html" class="post-card" data-category="reviews">
+                <div class="post-meta"><span class="post-tag">Comparison</span> &bull; Nov 2026 &bull; 6 min read</div>
                 <h2 class="post-title">eTextPad vs NoteThePoint: Which Free Online Notepad Is Right for You?</h2>
-                <p class="post-excerpt">An honest, in-depth comparison of two free online notepads with fundamentally different architectures — cloud-based sharing versus local-first privacy.</p>
+                <p class="post-excerpt">An honest, side-by-side comparison of two free online notepads with opposite architectures — cloud-based sharing versus local-first privacy.</p>
             </a>
 
-            <!-- 1. Notes on Shared Computers -->
-            <a href="how-to-take-notes-on-shared-computers.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Security</span> • October 2026 • 8 Min Read</div>
+            <a href="how-to-take-notes-on-shared-computers.html" class="post-card" data-category="privacy">
+                <div class="post-meta"><span class="post-tag">Security</span> &bull; Oct 2026 &bull; 4 min read</div>
                 <h2 class="post-title">How to Safely Take Notes on Shared or Public Computers</h2>
                 <p class="post-excerpt">Avoid session hijacking, credential leaks, and browser history tracking when drafting notes on university, library, or shared corporate workstations.</p>
             </a>
 
-            <!-- 2. Markdown vs Rich Text -->
-            <a href="markdown-vs-rich-text-notepad.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Formatting</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">Markdown vs. Rich Text: Which Note-Taking System Boosts True Productivity?</h2>
-                <p class="post-excerpt">Compare syntax friction, export portability, cognitive flow, and keyboard ergonomics to determine whether Markdown or visual Rich Text suits your drafting style best.</p>
+            <a href="indexeddb-browser-storage-explained.html" class="post-card" data-category="storage">
+                <div class="post-meta"><span class="post-tag">Architecture</span> &bull; Mar 2026 &bull; 4 min read</div>
+                <h2 class="post-title">How IndexedDB Works: A Guide to Offline Browser Databases</h2>
+                <p class="post-excerpt">An architectural deep-dive into browser client-side storage engines, transactional integrity, quota eviction algorithms, and local privacy.</p>
             </a>
 
-            <!-- 2. IndexedDB Architecture -->
-            <a href="indexeddb-browser-storage-explained.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Architecture</span> • October 2026 • 8 Min Read</div>
-                <h2 class="post-title">How Web Browsers Store Data Locally: IndexedDB vs. LocalStorage Explained</h2>
-                <p class="post-excerpt">An architectural deep-dive into browser client-side storage engines, transactional integrity, quota eviction algorithms, and zero-knowledge privacy.</p>
+            <a href="markdown-vs-rich-text-notepad.html" class="post-card" data-category="productivity">
+                <div class="post-meta"><span class="post-tag">Formatting</span> &bull; Mar 2026 &bull; 4 min read</div>
+                <h2 class="post-title">Markdown vs. Rich Text: Which Is Better for Daily Note-Taking?</h2>
+                <p class="post-excerpt">Compare syntax friction, export portability, cognitive flow, and keyboard ergonomics to determine whether Markdown or visual Rich Text suits your drafting style.</p>
             </a>
 
-            <!-- 3. Student Note-Taking -->
-            <a href="student-note-taking-strategies-digital-age.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Learning</span> • October 2026 • 8 Min Read</div>
-                <h2 class="post-title">Student Note-Taking Strategies for the Digital Age: Cornell, Outlining & Zettelkasten</h2>
-                <p class="post-excerpt">Overcome cognitive overload and digital distractions in lectures using scientifically validated note-taking frameworks and minimal browser tools.</p>
+            <a href="online-notepad-without-sign-up.html" class="post-card" data-category="privacy">
+                <div class="post-meta"><span class="post-tag">Privacy</span> &bull; Feb 2026 &bull; 5 min read</div>
+                <h2 class="post-title">Online Notepad Without Sign-Up: 5 Privacy-First Tools (2026)</h2>
+                <p class="post-excerpt">Explore five privacy-conscious online notepads you can open and use immediately without registering, remembering passwords, or handing over personal data.</p>
             </a>
 
-            <!-- 4. Data Privacy Laws -->
-            <a href="data-privacy-laws-and-browser-notes.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Privacy</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">Data Privacy Laws and Your Notes: Why Zero-Knowledge Architecture Matters</h2>
-                <p class="post-excerpt">How GDPR, CCPA, and AI corporate ingestion policies affect personal note privacy, and why client-side data sovereignty is the ultimate legal shield.</p>
-            </a>
-
-            <!-- In-List AdSense Unit -->
-            <div class="ad-container">
-                <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Advertisement</span>
-                <ins class="adsbygoogle"
-                     style="display:block; text-align:center;"
-                     data-ad-layout="in-article"
-                     data-ad-format="fluid"
-                     data-ad-client="ca-pub-8713149607224836"
-                     data-ad-slot="1419474208"></ins>
-                <script>
-                     if (!window.matchMedia('(max-width: 768px)').matches) {
-                         (adsbygoogle = window.adsbygoogle || []).push({});
-                     }
-                </script>
-            </div>
-
-            <!-- 5. Distraction-Free Writing -->
-            <a href="distraction-free-writing-guide.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Focus</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">The Distraction-Free Writing Environment: Cognitive Science & Practical Setup</h2>
-                <p class="post-excerpt">Reduce attention residue and cognitive fatigue by eliminating interface clutter, modal interruptions, and endless customization rabbit holes.</p>
-            </a>
-
-            <!-- 6. Organizing Unstructured Notes -->
-            <a href="how-to-organize-unstructured-notes.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Workflows</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">How to Organize Unstructured Notes: From Digital Hoarding to Actionable Clarity</h2>
-                <p class="post-excerpt">A systematic triage protocol to transform messy meeting snippets, scratchpads, and brain dumps into structured knowledge without folder overload.</p>
-            </a>
-
-            <!-- 7. Faster Than Notion -->
-            <a href="faster-than-notion-no-sign-in.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Comparison</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">Faster Than Notion: Why You Don't Always Need an All-in-One Workspace</h2>
-                <p class="post-excerpt">Notion is powerful, but heavy databases and loading spin wheels introduce friction. Discover when a rapid no-sign-in scratchpad saves hours of productive time.</p>
-            </a>
-
-            <!-- 8. Best Free Online Notepad 2026 -->
-            <a href="best-free-online-notepad-2026.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Reviews</span> • October 2026 • 8 Min Read</div>
-                <h2 class="post-title">Best Free Online Notepad in 2026: An Exhaustive Comparison</h2>
-                <p class="post-excerpt">A comprehensive benchmark of browser-based notepads evaluating zero-sign-up access, local privacy, rich text capabilities, and export fidelity.</p>
-            </a>
-
-            <!-- 9. Why Notes Shouldn't Need Account -->
-            <a href="why-notes-shouldnt-need-account.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Privacy</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">Why Your Notes Shouldn't Need an Account: Privacy, Speed & Peace of Mind</h2>
-                <p class="post-excerpt">Examine the dark patterns of mandatory account registration, identity tracking, and how client-side web technologies restore autonomy to your writing.</p>
-            </a>
-
-            <!-- 10. Online Notepad Without Sign-Up -->
-            <a href="online-notepad-without-sign-up.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Privacy</span> • October 2026 • 8 Min Read</div>
-                <h2 class="post-title">Online Notepad Without Sign-Up: 5 Privacy-First Tools for 2026</h2>
-                <p class="post-excerpt">Discover five privacy-conscious online notepads you can open and use immediately without registering, remembering passwords, or handing over personal data.</p>
-            </a>
-
-            <!-- 11. Where Are Notes Saved -->
-            <a href="where-are-notes-saved-browser-vs-cloud.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Storage</span> • October 2026 • 9 Min Read</div>
-                <h2 class="post-title">Where Are My Notes Saved? Browser vs Cloud Storage Explained</h2>
+            <a href="where-are-notes-saved-browser-vs-cloud.html" class="post-card" data-category="storage">
+                <div class="post-meta"><span class="post-tag">Storage</span> &bull; Feb 2026 &bull; 4 min read</div>
+                <h2 class="post-title">Where Are My Notes Saved? Browser vs Cloud Storage (2026)</h2>
                 <p class="post-excerpt">An architectural breakdown comparing browser client-side storage (IndexedDB) with remote multi-tenant cloud synchronization and their security implications.</p>
             </a>
 
-            <!-- 12. How to Back Up Browser Notes -->
-            <a href="how-to-back-up-browser-notes.html" class="post-card">
-                <div class="post-meta"><span class="post-tag">Data Safety</span> • October 2026 • 7 Min Read</div>
-                <h2 class="post-title">How to Back Up Browser Notes: Complete Guide to Exporting IndexedDB</h2>
+            <a href="how-to-back-up-browser-notes.html" class="post-card" data-category="storage">
+                <div class="post-meta"><span class="post-tag">Data Safety</span> &bull; Feb 2026 &bull; 4 min read</div>
+                <h2 class="post-title">How to Back Up Browser Notes: Complete IndexedDB Guide (2026)</h2>
                 <p class="post-excerpt">Step-by-step strategies to export, copy, and safeguard your browser notes before clearing browsing cookies, updating browsers, or changing machines.</p>
             </a>
         </div>
 
+        <div id="empty-results" class="empty-results">No matching articles found. Try clearing your search or switching topics.</div>
+
         <footer>
-            <a href="../about.html">About & FAQ</a>
+            <a href="../about.html">About &amp; FAQ</a>
             <a href="../privacy.html">Privacy Policy</a>
             <a href="../terms.html">Terms of Service</a>
             <a href="../contact.html">Contact Us</a>
@@ -488,6 +295,48 @@
             document.getElementById('sun-icon').style.display = isDark ? 'block' : 'none';
         }
         initTheme();
+
+        // Working category pill & live search filtering
+        (function() {
+            const pills = Array.from(document.querySelectorAll('.cat-pill'));
+            const cards = Array.from(document.querySelectorAll('.post-card'));
+            const searchInput = document.getElementById('blog-search');
+            const countEl = document.getElementById('results-count');
+            const emptyEl = document.getElementById('empty-results');
+            let activeFilter = 'all';
+
+            function applyFilter() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                let visible = 0;
+                cards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    const matchesCat = activeFilter === 'all' || cat === activeFilter;
+                    const matchesSearch = !q || card.textContent.toLowerCase().includes(q);
+                    const show = matchesCat && matchesSearch;
+                    card.style.display = show ? 'block' : 'none';
+                    if (show) visible++;
+                });
+                countEl.textContent = visible === cards.length
+                    ? `Showing all ${visible} articles`
+                    : `Showing ${visible} of ${cards.length} articles`;
+                emptyEl.style.display = visible === 0 ? 'block' : 'none';
+            }
+
+            pills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    activeFilter = pill.getAttribute('data-filter');
+                    pills.forEach(p => {
+                        const isSelected = p === pill;
+                        p.classList.toggle('active', isSelected);
+                        p.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                    });
+                    applyFilter();
+                });
+            });
+
+            searchInput.addEventListener('input', applyFilter);
+            applyFilter();
+        })();
     </script>
 </body>
 </html>

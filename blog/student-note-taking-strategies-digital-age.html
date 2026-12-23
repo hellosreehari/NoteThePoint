@@ -4,13 +4,13 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713149607224836" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Master note-taking in the digital age. Learn how to apply the Cornell Method, Outlining, and Zettelkasten systems in fast, minimal browser-based text editors.">
+    <meta name="description" content="Practical guide to digital Cornell notes, hierarchical outlining, and Zettelkasten fleeting notes—with a visual layout diagram, worked lecture example, and 24-hour review schedule.">
     <meta name="theme-color" content="#242424">
     <link rel="canonical" href="https://notethepoint.online/blog/student-note-taking-strategies-digital-age.html">
-    <title>Proven Note-Taking Methods for Students & Researchers | NoteThePoint</title>
+    <title>Student Note-Taking Strategies: Cornell, Outlining &amp; Zettelkasten | NoteThePoint Blog</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <meta property="og:title" content="Proven Note-Taking Methods for Students & Researchers">
-    <meta property="og:description" content="Effective strategies for capturing lecture notes, reading summaries, and research synthesis without software distractions.">
+    <meta property="og:title" content="Student Note-Taking Strategies: Cornell, Outlining & Zettelkasten">
+    <meta property="og:description" content="Apply Cornell, Outlining, and Zettelkasten inside a distraction-free offline browser notepad—complete with diagrams and a worked lecture example.">
     <meta property="og:url" content="https://notethepoint.online/blog/student-note-taking-strategies-digital-age.html">
     <meta property="og:image" content="https://notethepoint.online/og-image.png">
     <meta property="og:type" content="article">
@@ -19,36 +19,32 @@
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Proven Note-Taking Methods for Students & Researchers",
-      "description": "Comprehensive guide to student note-taking methodologies adapted for high-speed digital tools.",
+      "headline": "Student Note-Taking Strategies: Cornell, Outlining & Zettelkasten",
+      "description": "Apply Cornell, Outlining, and Zettelkasten inside a distraction-free offline browser notepad—complete with diagrams and a worked lecture example.",
       "author": {
         "@type": "Person",
         "name": "Sreehari A",
         "jobTitle": "Lead Developer",
         "url": "https://notethepoint.online/about.html"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "NoteThePoint",
-        "url": "https://notethepoint.online"
-      },
       "datePublished": "2026-03-10",
-      "dateModified": "2026-10-25"
+      "dateModified": "2026-12-23",
+      "publisher": { "@type": "Organization", "name": "NoteThePoint", "url": "https://notethepoint.online" }
     }
     </script>
     <style>
         :root {
             --bg-main: #ffffff;
             --bg-sidebar: #fafafa;
-            --border-color: #f0f0f0;
+            --border-color: #e8e8e8;
             --text-main: #242424;
             --text-muted: #6b6b6b;
-            --text-light: #d4d4d4;
+            --text-light: #8e8e8e;
             --accent-hover: #f5f5f5;
-            --shadow-sm: 0 2px 8px -4px rgba(0,0,0,0.1);
+            --accent-blue: #2563eb;
             --btn-primary-bg: #242424;
             --btn-primary-text: #ffffff;
-            --btn-primary-hover: #262626;
+            --btn-primary-hover: #3b3b3b;
             --selection-bg: #e5e5e5;
             --selection-text: #171717;
             --font-sans: sohne, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -60,9 +56,9 @@
             --border-color: #2e2e2e;
             --text-main: #e5e5e5;
             --text-muted: #a3a3a3;
-            --text-light: #525252;
+            --text-light: #737373;
             --accent-hover: #262626;
-            --shadow-sm: 0 2px 8px -4px rgba(0,0,0,0.8);
+            --accent-blue: #60a5fa;
             --btn-primary-bg: #e5e5e5;
             --btn-primary-text: #121212;
             --btn-primary-hover: #d4d4d4;
@@ -72,44 +68,50 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: var(--font-sans); background: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.6; -webkit-font-smoothing: antialiased; }
         ::selection { background: var(--selection-bg); color: var(--selection-text); }
-        .article-container { max-width: 680px; margin: 0 auto; padding: 48px 24px; }
+        .article-container { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
         .article-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
         .article-logo { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: var(--text-main); text-decoration: none; }
         .article-logo .tld { color: var(--text-muted); font-weight: 400; }
         .article-nav-links { display: flex; gap: 16px; align-items: center; }
         .article-nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
         .article-nav-links a:hover { color: var(--text-main); }
-        .icon-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 6px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .icon-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
         .icon-btn:hover { color: var(--text-main); background: var(--accent-hover); }
-        .article-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: 12px; color: var(--text-muted); }
-        .article-date { font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-light); }
+        .article-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+        .article-date { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); }
         .article-author a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
-        .article-author a:hover { color: var(--text-main); }
         .article-title { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 24px; }
-        .article-body { font-family: var(--font-serif); font-size: 20px; color: var(--text-main); line-height: 1.6; }
+        .article-body { font-family: var(--font-serif); font-size: 19px; color: var(--text-main); line-height: 1.65; }
         .article-body p { margin-bottom: 1.5em; }
-        .article-body h2 { font-family: var(--font-sans); font-size: 26px; font-weight: 600; margin-top: 2em; margin-bottom: 0.75em; letter-spacing: -0.01em; }
-        .article-body h3 { font-family: var(--font-sans); font-size: 20px; font-weight: 600; margin-top: 1.5em; margin-bottom: 0.5em; }
+        .article-body h2 { font-family: var(--font-sans); font-size: 24px; font-weight: 700; margin-top: 2.1em; margin-bottom: 0.75em; letter-spacing: -0.015em; }
+        .article-body h3 { font-family: var(--font-sans); font-size: 18px; font-weight: 600; margin-top: 1.5em; margin-bottom: 0.5em; }
         .article-body ul, .article-body ol { margin-bottom: 1.5em; padding-left: 1.5em; }
-        .article-body li { margin-bottom: 0.5em; }
-        .article-body a { color: #3b82f6; text-decoration: underline; }
-        .article-body a:hover { text-decoration: none; }
-        .article-body blockquote { border-left: 3px solid var(--text-main); padding-left: 20px; color: var(--text-main); font-style: italic; margin: 1.5em 0; font-size: 21px; }
-        .method-card { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin: 1.5em 0; font-family: var(--font-sans); }
-        .method-card h4 { font-size: 18px; margin-bottom: 8px; color: var(--text-main); }
-        .method-card p { font-size: 15px; margin: 0; color: var(--text-muted); font-family: var(--font-serif); }
-        .cta-box { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 8px; padding: 24px; margin: 2em 0; }
-        .cta-box p { margin-bottom: 16px !important; }
-        .cta-box .cta-link { display: inline-block; background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 10px 24px; border-radius: 99px; text-decoration: none; font-size: 14px; font-weight: 500; }
-        .cta-box .cta-link:hover { background: var(--btn-primary-hover); }
-        .back-link { display: inline-block; color: var(--text-muted); text-decoration: none; font-size: 14px; margin-top: 48px; }
-        .back-link:hover { color: var(--text-main); }
-        footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; gap: 16px; flex-wrap: wrap; }
-        footer a { color: var(--text-muted); text-decoration: none; font-size: 11px; font-weight: 500; opacity: 0.8; }
-        footer a:hover { color: var(--text-main); opacity: 1; }
-        @media (max-width: 768px) {
-            .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; }
-        }
+        .article-body li { margin-bottom: 0.55em; }
+        .article-body a { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 2px; }
+        .article-body code { background: var(--bg-sidebar); border: 1px solid var(--border-color); padding: 1px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
+        .article-body pre { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px 18px; overflow-x: auto; margin: 1.5em 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: var(--text-main); }
+        .article-body pre code { border: none; padding: 0; background: none; font-size: inherit; }
+        .article-body blockquote { border-left: 3px solid var(--text-main); padding-left: 20px; font-style: italic; margin: 1.6em 0; font-size: 20px; }
+        .article-table-wrap { overflow-x: auto; margin: 2em 0; }
+        .article-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 14px; }
+        .article-table th, .article-table td { border: 1px solid var(--border-color); padding: 11px 13px; text-align: left; }
+        .article-table th { background: var(--bg-sidebar); font-weight: 600; }
+        .article-diagram { margin: 2em 0; padding: 20px; background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 10px; }
+        .article-diagram svg { width: 100%; height: auto; display: block; }
+        .article-diagram figcaption { margin-top: 12px; font-family: var(--font-sans); font-size: 13px; color: var(--text-muted); text-align: center; }
+        .ad-container { margin: 32px 0; text-align: center; overflow: hidden; }
+        .ad-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: block; opacity: 0.7; }
+        .ad-container:has(ins[data-ad-status="unfilled"]), .ad-container:has(ins:empty) { margin: 0; }
+        .ad-container:has(ins[data-ad-status="unfilled"]) .ad-label, .ad-container:has(ins:empty) .ad-label { display: none; }
+        .cta-box { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 10px; padding: 26px; margin: 2.2em 0; text-align: center; font-family: var(--font-sans); }
+        .cta-box p { font-size: 15px; color: var(--text-muted); margin-bottom: 16px !important; }
+        .cta-box .cta-link { display: inline-block; background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 10px 24px; border-radius: 99px; text-decoration: none; font-size: 14px; font-weight: 600; }
+        .back-link { display: inline-block; color: var(--text-muted); text-decoration: none; font-size: 14px; margin-top: 40px; }
+        footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; gap: 16px; flex-wrap: wrap; }
+        footer a { color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 500; }
+        footer a:hover { color: var(--text-main); }
+        @media (max-width: 600px) { .article-title { font-size: 28px; } .article-body { font-size: 17px; } }
+        @media (max-width: 768px) { .ad-container, .ad-desktop-only, ins.adsbygoogle { display: none !important; } }
     </style>
     <meta name="google-adsense-account" content="ca-pub-8713149607224836">
 </head>
@@ -130,24 +132,56 @@
         </nav>
 
         <div class="article-meta">
-            <span class="article-date">March 2026</span>
-            <span>•</span>
+            <span class="article-date">March 2026 &bull; Updated Dec 2026</span>
+            <span>&bull;</span>
             <span class="article-author">By <a href="../about.html">Sreehari A</a></span>
-            <span>•</span>
-            <span>6 min read</span>
+            <span>&bull;</span>
+            <span>3 min read</span>
         </div>
-
-        <h1 class="article-title">Proven Note-Taking Methods for Students & Researchers</h1>
+        <h1 class="article-title">Student Note-Taking Strategies: Cornell, Outlining &amp; Zettelkasten</h1>
 
         <div class="article-body">
-            <p>During a fast-paced university lecture or when reading a dense technical paper, your most dangerous enemy is not lack of comprehension—it is cognitive overload caused by complex software.</p>
+            <p>During a fast-moving lecture or while annotating a dense paper, your real bottleneck is rarely typing speed—it is attention fragmentation. Over-engineered note apps tempt students into picking cover banners, color-coding tags, and configuring nested databases instead of listening and synthesizing ideas.</p>
 
-            <p>Many students start the semester downloading heavy workspace apps with relational databases, nested page hierarchies, and endless customization options. Within three weeks, they find themselves spending more time tweaking database properties and page banners than actually synthesizing lecture material.</p>
+            <p>The three frameworks below have survived decades of classroom testing because they force active recall rather than passive transcription. Even better, every one of them works cleanly inside a lightweight offline browser notepad like <a href="../" title="Free Online Notepad">NoteThePoint</a>—no campus Wi-Fi or account login required.</p>
 
-            <p>In this guide, we review time-tested pedagogical note-taking frameworks and show how executing them inside a fast, minimal browser notepad drastically improves recall, focus, and academic retention.</p>
+            <h2>Method Comparison at a Glance</h2>
 
-            <!-- Responsive AdSense In-Article Ad Unit -->
-            <div class="ad-desktop-only" style="margin: 32px 0; text-align: center;">
+            <div class="article-table-wrap">
+                <table class="article-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Best Class / Material</th>
+                            <th>Active Recall Mechanism</th>
+                            <th>Setup Overhead</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cornell Method</strong></td>
+                            <td>Theory lectures, exam prep</td>
+                            <td>Cue questions + 2–3 sentence summary</td>
+                            <td>Low</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outlining</strong></td>
+                            <td>Structured STEM / textbook chapters</td>
+                            <td>Nested hierarchy reveals dependencies</td>
+                            <td>Minimal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zettelkasten</strong></td>
+                            <td>Thesis research, literature review</td>
+                            <td>Atomic self-contained ideas in your own words</td>
+                            <td>Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ad-container">
+                <span class="ad-label">Advertisement</span>
                 <ins class="adsbygoogle"
                      style="display:block; text-align:center;"
                      data-ad-layout="in-article"
@@ -161,65 +195,86 @@
                 </script>
             </div>
 
-            <h2>Method 1: The Digital Cornell Note System</h2>
-            <p>Developed in the 1950s by Professor Walter Pauk at Cornell University, the Cornell Method remains the gold standard for active learning. In a minimal digital editor, you can replicate this structure using simple headings and blockquotes:</p>
+            <h2>1. Digital Cornell Notes (With Worked Example)</h2>
 
-            <div class="method-card">
-                <h4>Digital Cornell Structure:</h4>
-                <p><strong>1. Main Notes (Body):</strong> During class, capture core explanations, definitions, and equations in concise bulleted lists.<br>
-                <strong>2. Cue Column (Blockquotes or H3s):</strong> Immediately after class, review the notes and extract key vocabulary words, exam questions, and memory prompts.<br>
-                <strong>3. Summary (Footer):</strong> At the very bottom of your note, write a 2-3 sentence summary in your own words synthesizing the lecture's big picture.</p>
-            </div>
+            <p>Created by Walter Pauk at Cornell University, the Cornell layout divides a page into three deliberate zones: raw notes captured live, cue questions written right after class for self-quizzing, and a concise synthesis paragraph at the bottom.</p>
 
-            <h2>Method 2: The Hierarchical Outline Method</h2>
-            <p>The Outline Method is the most natural format for sequential lectures. It relies on strict nesting of concepts:</p>
+            <figure class="article-diagram">
+                <svg viewBox="0 0 640 240" role="img" aria-label="Diagram of the Cornell Note layout with Title bar on top, Cue Questions column on left, Main Lecture Notes on right, and Summary footer at bottom">
+                    <rect x="20" y="16" width="600" height="208" rx="8" fill="var(--bg-main)" stroke="var(--border-color)" stroke-width="1.5"/>
+                    <rect x="20" y="16" width="600" height="38" rx="8" fill="#eff6ff" stroke="var(--border-color)"/>
+                    <text x="36" y="40" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e40af">TITLE: CS301 — Virtual Memory &amp; Page Faults (2026-12-23)</text>
+                    <line x1="200" y1="54" x2="200" y2="170" stroke="var(--border-color)" stroke-width="1.5"/>
+                    <text x="36" y="78" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--text-main)">CUE COLUMN (Blockquotes)</text>
+                    <text x="36" y="98" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">&bull; Why use virtual pages?</text>
+                    <text x="36" y="116" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">&bull; What triggers a page fault?</text>
+                    <text x="36" y="134" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">&bull; TLB hit vs. miss cost?</text>
+                    <text x="220" y="78" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--text-main)">MAIN NOTES (Headings &amp; Bullets)</text>
+                    <text x="220" y="98" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">&bull; Maps virtual address &rarr; physical frame via page table.</text>
+                    <text x="220" y="116" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">&bull; Isolates processes so crashes stay contained.</text>
+                    <text x="220" y="134" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">&bull; TLB caches hot translations for single-cycle lookups.</text>
+                    <line x1="20" y1="170" x2="620" y2="170" stroke="var(--border-color)" stroke-width="1.5"/>
+                    <text x="36" y="192" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--text-main)">SUMMARY (2–3 sentences written from memory after class)</text>
+                    <text x="36" y="210" font-family="system-ui, sans-serif" font-size="10" fill="var(--text-muted)">Virtual memory isolates processes and extends RAM via disk paging; TLB caching hides lookup latency.</text>
+                </svg>
+                <figcaption>Figure 1: Classic Cornell layout adapted cleanly for a single-column rich-text browser editor.</figcaption>
+            </figure>
+
+            <p>In a single-column editor, replace physical margins with headings and blockquotes—then export to <code>.md</code> or print cleanly to PDF when building your midterm review packet:</p>
+
+            <pre><code>## Main Lecture Notes
+- OS maps virtual addresses to physical RAM frames using a page table.
+- Page fault = referenced page is on disk, not RAM; OS swaps it in.
+- Thrashing happens when active working set exceeds physical RAM.
+
+## Cue Questions (Quiz Yourself Later)
+> How does a TLB reduce page-table overhead?
+> What condition causes memory thrashing?
+
+## Summary
+Virtual memory gives every process isolated, seemingly contiguous memory...</code></pre>
+
+            <h2>2. Hierarchical Outlining</h2>
+            <p>When an instructor follows a textbook chapter or linear derivation, outlining keeps dependencies readable at a glance:</p>
             <ul>
-                <li><strong>Heading 1 (Main Topic):</strong> The overarching lecture subject (e.g., Photosynthesis light reactions).</li>
-                <li><strong>Heading 2 (Sub-Topic):</strong> A distinct sub-process or argument (e.g., Photosystem II activation).</li>
-                <li><strong>Bulleted Lists:</strong> Supporting data points, chemical catalysts, or factual evidence.</li>
-                <li><strong>Numbered Lists:</strong> Step-by-step chronological stages.</li>
+                <li><strong>H1:</strong> Lecture theme (e.g., <em>Cellular Respiration</em>)</li>
+                <li><strong>H2:</strong> Distinct stage (e.g., <em>Glycolysis, Krebs Cycle, Electron Transport</em>)</li>
+                <li><strong>Bullets:</strong> Inputs, outputs, catalysts, and exceptions</li>
+                <li><strong>Numbered list:</strong> Ordered sequences or proof steps</li>
             </ul>
-            <p>By using keyboard shortcuts to toggle list indentation, you create an intuitive mental hierarchy without ever taking your eyes off the lecturer or textbook.</p>
 
-            <h2>Method 3: Fleeting vs Literature Notes (Zettelkasten)</h2>
-            <p>The Zettelkasten ("slip-box") method created by sociologist Niklas Luhmann distinguishes between two stages of note-taking:</p>
+            <h2>3. Zettelkasten (Two-Stage Capture)</h2>
+            <p>Developed by sociologist Niklas Luhmann, the slip-box method separates messy live capture from durable understanding:</p>
+            <ol>
+                <li><strong>Fleeting notes (during reading/lecture):</strong> Fast, raw thoughts captured in NoteThePoint with zero concern for formatting—use <code>Alt+N</code>, write, and keep listening.</li>
+                <li><strong>Permanent notes (weekly synthesis):</strong> Re-read fleeting notes and distill each lasting insight into one concise paragraph written strictly in your own words. Delete the raw buffer once processed.</li>
+            </ol>
 
-            <h3>Stage 1: Fleeting Notes (Raw Capture)</h3>
-            <p>Fleeting notes are fast, ephemeral scratchpad entries captured during the flow of reading or listening. They do not need to be beautifully formatted. Their sole purpose is to preserve ideas before your working memory dumps them. A lightweight, instant-launch tool like <a href="../">NoteThePoint</a> is the perfect environment for fleeting notes because there is zero loading friction.</p>
+            <blockquote>"Notes are not transcripts of what was said; they are records of what you understood."</blockquote>
 
-            <h3>Stage 2: Permanent Synthesis Notes</h3>
-            <p>Once a week, review your fleeting scratchpad notes. Condense them into one clear, self-contained thought written in your own words. Discard the raw lecture scratchpad once its insights have been incorporated into your permanent knowledge base.</p>
-
-            <blockquote>
-                "Notes are not transcripts of what was said; they are records of what you understood."
-            </blockquote>
-
-            <h2>Why Minimal Notepads Beat Heavy Apps in Classrooms</h2>
-            <p>When selecting a digital tool for live academic sessions, speed and stability trump feature count:</p>
+            <h2>The 24-Hour / 7-Day Review Loop</h2>
+            <p>To flatten the forgetting curve without cramming before exams, pair fast browser capture with two brief passes:</p>
             <ul>
-                <li><strong>Instant Startup:</strong> A lecture starts the second the professor begins speaking. Waiting 10 seconds for an Electron workspace app to load can mean missing the central thesis.</li>
-                <li><strong>Zero Distraction Interface:</strong> Sidebars cluttered with notifications, team channels, and template galleries pull your attention away from active listening.</li>
-                <li><strong>Offline Resilience:</strong> Campus Wi-Fi networks in crowded lecture halls frequently disconnect. If your note-taking tool depends on active cloud connections to save keystrokes, you risk losing content mid-sentence.</li>
+                <li><strong>Same evening (5 min):</strong> Open today's pinned note, bold the three core definitions, and fill in your <strong>Cue Questions</strong> and <strong>Summary</strong> without peeking at slides.</li>
+                <li><strong>Day 7 (10 min):</strong> Answer the Cue Questions aloud from memory; only re-read bullets you missed.</li>
+                <li><strong>Before finals:</strong> Use <strong>Export → Download as .md</strong> or <strong>Print to PDF</strong> to assemble clean course review booklets saved offline on your drive.</li>
             </ul>
 
             <div class="cta-box">
-                <p><strong>Try an Instant Academic Scratchpad:</strong> NoteThePoint gives you clean headings, bullets, and auto-saving to your browser's local database. No login or subscription required.</p>
-                <a href="../" class="cta-link">Launch Free Notepad →</a>
+                <p><strong>Built for lecture halls:</strong> Offline PWA reload caching keeps your notes running even when campus Wi-Fi drops.</p>
+                <a href="../" class="cta-link" title="Free Online Notepad">Launch NoteThePoint Notepad &rarr;</a>
             </div>
-
-            <h2>Actionable Study Tip: The 24-Hour Review Rule</h2>
-            <p>Cognitive psychological studies on the Ebbinghaus Forgetting Curve show that students lose over 70% of new information within 24 hours if it is not reinforced. Spend just five minutes each evening searching through your daily notes on NoteThePoint, bolding key terms, and writing a short synthesis sentence at the end of each note.</p>
         </div>
 
         <footer>
-            <a href="../about.html">About & FAQ</a>
+            <a href="../about.html">About &amp; FAQ</a>
             <a href="../privacy.html">Privacy Policy</a>
             <a href="../terms.html">Terms of Service</a>
             <a href="../contact.html">Contact Us</a>
             <a href="index.html">Blog</a>
         </footer>
 
-        <a href="index.html" class="back-link">← Back to Blog</a>
+        <a href="index.html" class="back-link">&larr; Back to Blog</a>
     </article>
     <script>
         function initTheme() {

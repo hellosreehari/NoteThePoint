@@ -74,7 +74,10 @@
         .article-table th, .article-table td { border: 1px solid var(--border-color); padding: 12px 14px; text-align: left; }
         .article-table th { background: var(--bg-sidebar); font-weight: 600; }
         .highlight-card { background: var(--bg-sidebar); border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 18px 20px; margin: 1.8em 0; font-family: var(--font-sans); font-size: 15px; line-height: 1.55; }
-        .ad-container { margin: 36px 0; text-align: center; overflow: hidden; min-height: 90px; background: var(--bg-sidebar); border: 1px dashed var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .ad-container { margin: 32px 0; text-align: center; overflow: hidden; }
+        .ad-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: block; opacity: 0.7; }
+        .ad-container:has(ins[data-ad-status="unfilled"]), .ad-container:has(ins:empty) { margin: 0; }
+        .ad-container:has(ins[data-ad-status="unfilled"]) .ad-label, .ad-container:has(ins:empty) .ad-label { display: none; }
         .cta-box { background: var(--bg-sidebar); border: 1px solid var(--border-color); border-radius: 10px; padding: 28px; margin: 2.5em 0; text-align: center; font-family: var(--font-sans); }
         .cta-box h3 { margin-top: 0; margin-bottom: 10px; font-size: 20px; }
         .cta-box p { font-size: 15px; color: var(--text-muted); margin-bottom: 18px; }
@@ -106,7 +109,7 @@
         </nav>
 
         <header class="article-header">
-            <span class="article-date">Updated October 2026 • 8 Min Read • Data Durability</span>
+            <span class="article-date">Updated October 2026 • 4 min read • Data Durability</span>
             <h1 class="article-title">How to Back Up Browser Notes: Complete IndexedDB Guide</h1>
             <div class="author-box">
                 <div class="author-avatar">SA</div>
@@ -124,7 +127,7 @@
 
             <!-- In-Article AdSense Placement -->
             <div class="ad-container">
-                <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Advertisement</span>
+                <span class="ad-label">Advertisement</span>
                 <ins class="adsbygoogle"
                      style="display:block; text-align:center;"
                      data-ad-layout="in-article"
