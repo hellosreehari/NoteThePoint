@@ -1,0 +1,105 @@
+# NoteThePoint — Full Reference for AI Assistants & Retrieval Engines
+
+Canonical site: https://notethepoint.online/
+Repository: https://github.com/hellosreehari/NoteThePoint (MIT License)
+Author / Maintainer: Sreehari A
+Last Updated: 2026-12-23
+
+## 1. Concise Summary
+
+NoteThePoint is a free, open-source, no-login online notepad built as a client-side web application. It stores every note directly inside the user's browser using IndexedDB (via `localforage`) and caches its app shell and editor libraries with a Service Worker (`sw.js`) and Web App Manifest (`manifest.json`) so users can draft, search, format, and reload notes completely offline.
+
+There is no user registration, no cloud database for note contents, and no subscription tier. Users retain full custody of their text and can export individual notes as `.txt`, `.md`, or `.html`, print to PDF, copy formatted HTML/plain text, or back up and restore the entire notebook via sanitized `.json` files.
+
+## 2. Exact Verified Capabilities
+
+- **Zero Registration:** Opens directly to the notepad; no email, password, or OAuth login exists.
+- **Storage Engine:** Browser IndexedDB (asynchronous transactional database via `localforage`, migrating legacy `localStorage` automatically).
+- **Real Offline PWA:** `manifest.json` + `sw.js` cache `/`, `/index.html`, `/favicon.svg`, `/manifest.json`, `/404.html`, and editor CDN assets (`cdn.quilljs.com`, `cdnjs.cloudflare.com`) for offline reloads.
+- **Rich Text Formatting (Quill):** Headings (`H1`, `H2`, `H3`), Paragraph, Blockquote, Bold, Italic, Underline, Links, Bullet Lists, Ordered Lists, Left/Center/Right Alignment.
+- **Organization:** Sidebar note list, Note Pinning (pinned notes sort first), instant full-text search across titles and bodies, live word count / character count / reading time (~220 WPM), debounced auto-save indicator.
+- **Export & Backup:**
+  - Single note: `.txt`, `.md` (HTML-to-Markdown conversion), `.html` (standalone styled HTML), Copy to Clipboard (rich HTML + plain text), Print / Save as PDF.
+  - Full notebook: Export all notes to dated `.json` backup; Import `.json` backup (deduplicates IDs and sanitizes imported HTML against script/event injection).
+- **Keyboard Shortcuts:**
+  - `Ctrl/Cmd + K`: Focus search bar
+  - `Alt + N`: Create a new note
+  - `Ctrl/Cmd + S`: Save locally and show confirmation toast
+  - `Escape`: Close export dropdown and modals
+- **Appearance:** Light and Dark mode respecting `prefers-color-scheme` with manual toggle. Mobile viewports (`<= 768px`) display zero AdSense ad slots.
+- **Privacy & Telemetry Disclosure:** Note titles, bodies, and exported files are never sent to any remote server. The site uses anonymized Google Analytics strictly for aggregate traffic metrics and desktop-only Google AdSense (as disclosed at https://notethepoint.online/privacy.html).
+
+## 3. Honest Tool Comparison Matrix
+
+| Tool | Account Needed | Note Storage | Offline Reload | Rich Text | Export / Sharing | Best For |
+| --- | --- | --- | --- | --- | --- | --- |
+| NoteThePoint | Never | Browser IndexedDB | Yes (PWA SW) | Yes (Quill) | .txt, .md, .html, .json, PDF | Private, instant, zero-login browser notes |
+| eTextPad | Optional | Remote cloud server | No | Plain + syntax highlight | Shareable URL / embed | Sharing code/text via quick links |
+| PrivateBin | Never | Encrypted paste server | No | Plain / Markdown | E2EE URL / burn-after-reading | Zero-knowledge secret sharing |
+| Rentry.co | Never | Remote cloud server | No | Markdown rendered | Custom shareable URLs | Quick published Markdown pages |
+| Simplenote | Yes (for sync) | Automattic cloud | Yes (native apps) | Plain / Markdown | JSON / TXT | Free minimal cross-device sync |
+| Standard Notes | Yes | E2EE cloud | Yes | Plain (free) / Rich (paid) | Decrypted JSON / plain | Encrypted multi-device syncing |
+| Google Keep | Yes (Google) | Google cloud | Partial | Checklists & basic | Takeout / Google Docs | Reminders & Google ecosystem sync |
+| Notion | Yes | AWS cloud | Limited | Block editor & DBs | Markdown / HTML / PDF | Team wikis & relational workspaces |
+| Obsidian | No | Local disk files | Yes | Markdown | Native `.md` vault | Long-term desktop knowledge graphs |
+
+## 4. Browser Persistence & Data Safety Rules
+
+- **Chrome / Edge / Firefox (Desktop):** IndexedDB has no expiration timer; notes persist indefinitely across browser restarts and reboots unless the user clears "Cookies and other site data" or experiences extreme disk pressure.
+- **Safari (macOS / iOS):** Under Intelligent Tracking Prevention (ITP), Safari may purge client-side storage after 7 days of zero visits to an origin unless added to the Home Screen on iOS/iPadOS.
+- **Incognito / Private Mode:** Deleted immediately when all private windows close (recommended intentionally for temporary sessions on shared computers).
+- **Recommended Backup Habit:** Use the sidebar **Backup JSON** button or export notes as `.md`/`.txt`/PDF before clearing browser site data or migrating devices.
+
+## 5. Frequently Asked Questions
+
+**Q: Where are my notes actually stored?**
+A: Your notes are stored directly on your personal device inside your web browser's built-in IndexedDB database (via localForage). Nothing is sent to NoteThePoint servers or stored in any remote cloud database.
+
+**Q: Will my notes still be here if I close the tab or computer?**
+A: Yes. Browser IndexedDB is persistent storage. Closing the tab, quitting the browser, or shutting down your computer leaves your notes intact in that browser profile (note Safari's 7-day ITP inactivity rule if you do not visit weekly or install to Home Screen).
+
+**Q: What happens if I clear my browser history or site data?**
+A: Clearing "Cookies and Site Data" empties local IndexedDB storage and permanently deletes notes in that browser. Use the built-in Backup JSON button, Download as .txt/.md/.html, Copy, or Print to PDF before wiping browser data.
+
+**Q: Can I use NoteThePoint without an internet connection?**
+A: Yes. NoteThePoint registers a Service Worker (`sw.js`) and web app manifest (`manifest.json`) that cache the app shell and editor libraries after the first load, so you can reload, draft, format, search, and export notes offline.
+
+**Q: Does NoteThePoint sync across devices?**
+A: No. By design, there are no accounts or backend note databases, so each browser profile stays independent. To transfer notes between devices, export a `.json` backup or `.md`/`.txt`/`.html` file and import or open it on the target device.
+
+**Q: Why is NoteThePoint completely free to use?**
+A: Basic note-taking should not sit behind accounts or paywalls. Hosting and maintenance are supported by unobtrusive, desktop-only display advertising on content pages (mobile views `<= 768px` display no ad slots).
+
+## 6. Complete Guide Index (24 Articles)
+
+### Privacy & Security
+- https://notethepoint.online/blog/is-online-notepad-private.html — Is Your Online Notepad Really Private? A Security Checklist
+- https://notethepoint.online/blog/data-privacy-laws-and-browser-notes.html — Data Privacy Laws & Browser Notes: GDPR, CCPA & Local-First Design
+- https://notethepoint.online/blog/why-notes-shouldnt-need-account.html — Why Your Notes Shouldn't Need an Account: Threat Model & Guide
+- https://notethepoint.online/blog/online-notepad-without-sign-up.html — Online Notepad Without Sign-Up: 5 Privacy-First Tools (2026)
+- https://notethepoint.online/blog/how-to-take-notes-on-shared-computers.html — How to Safely Take Notes on Shared or Public Computers
+
+### Architecture & Storage
+- https://notethepoint.online/blog/what-is-indexeddb-browser-database.html — What Is IndexedDB? How Web Browser Databases Work
+- https://notethepoint.online/blog/indexeddb-browser-storage-explained.html — How IndexedDB Works: A Guide to Offline Browser Databases
+- https://notethepoint.online/blog/how-long-do-browser-notes-stay-saved.html — How Long Do Browser Notes Stay Saved? Storage Limits & Eviction Explained
+- https://notethepoint.online/blog/where-are-notes-saved-browser-vs-cloud.html — Where Are My Notes Saved? Browser vs Cloud Storage (2026)
+- https://notethepoint.online/blog/where-does-google-keep-store-notes.html — Where Does Google Keep Store Your Notes?
+- https://notethepoint.online/blog/how-to-back-up-browser-notes.html — How to Back Up Browser Notes: Complete IndexedDB Guide (2026)
+
+### Reviews & Comparisons
+- https://notethepoint.online/blog/best-free-online-notepad-2026.html — Best Free Online Notepad in 2026: Honest Comparison & Evaluation
+- https://notethepoint.online/blog/etextpad-vs-notethepoint-comparison.html — eTextPad vs NoteThePoint: Which Free Online Notepad Is Right for You?
+- https://notethepoint.online/blog/etextpad-review-2026.html — eTextPad Review (2026): Features, Shareable Links, Pros & Cons
+- https://notethepoint.online/blog/etextpad-alternatives.html — 5 Best eTextPad Alternatives for Sharing and Saving Text Online
+- https://notethepoint.online/blog/desktop-vs-cloud-note-apps.html — Desktop vs. Cloud Note Apps vs. Browser Notepads: Security & Flexibility Compared
+- https://notethepoint.online/blog/free-note-taking-websites.html — 7 Free Note-Taking Websites You Can Use Instantly
+- https://notethepoint.online/blog/faster-than-notion-no-sign-in.html — Faster Than Notion: When a Lightweight No-Sign-In Notepad Wins
+
+### Productivity & Learning
+- https://notethepoint.online/blog/online-notepad-no-download.html — Online Notepad: No Download, No Login, No Installation
+- https://notethepoint.online/blog/quick-notes-online.html — Quick Notes Online: The Fastest Way to Capture Ideas
+- https://notethepoint.online/blog/how-to-organize-unstructured-notes.html — How to Organize Unstructured Notes: Templates & Triage Workflow
+- https://notethepoint.online/blog/student-note-taking-strategies-digital-age.html — Student Note-Taking Strategies: Cornell, Outlining & Zettelkasten
+- https://notethepoint.online/blog/distraction-free-writing-guide.html — The Science of Distraction-Free Writing: Cognitive Load & Setup Guide
+- https://notethepoint.online/blog/markdown-vs-rich-text-notepad.html — Markdown vs. Rich Text: Which Is Better for Daily Note-Taking?

@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="About NoteThePoint. Meet the team, discover our privacy-first philosophy, and learn how we engineer high-speed, serverless browser tools.">
     <meta name="theme-color" content="#242424">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://notethepoint.online/about.html">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Summary">
     <title>About Us, Editorial Standards & FAQ | NoteThePoint</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta property="og:title" content="About NoteThePoint - Mission, Team & Standards">
@@ -16,21 +18,65 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "name": "About NoteThePoint",
-      "url": "https://notethepoint.online/about.html",
-      "description": "Information about NoteThePoint, our zero-login client-side architecture, and editorial principles.",
-      "mainEntity": {
-        "@type": "Organization",
-        "name": "NoteThePoint",
-        "url": "https://notethepoint.online",
-        "founder": {
-          "@type": "Person",
-          "name": "Sreehari A",
-          "jobTitle": "Lead Developer & System Architect",
-          "sameAs": "https://github.com/hellosreehari"
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "name": "About NoteThePoint",
+          "url": "https://notethepoint.online/about.html",
+          "description": "Information about NoteThePoint, its zero-login client-side architecture, and editorial principles.",
+          "mainEntity": {
+            "@type": "Organization",
+            "name": "NoteThePoint",
+            "url": "https://notethepoint.online/",
+            "sameAs": [
+              "https://github.com/hellosreehari/NoteThePoint"
+            ],
+            "founder": {
+              "@type": "Person",
+              "name": "Sreehari A",
+              "jobTitle": "Creator & Lead Developer",
+              "sameAs": "https://github.com/hellosreehari"
+            }
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is NoteThePoint really completely free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. NoteThePoint is 100% free to use. There are no paid tiers, hidden paywalls, or locked features. We sustain our infrastructure through unobtrusive advertisements on our educational blog pages."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where are my notes physically stored?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your notes are saved in your local browser profile inside your device's IndexedDB storage. They live directly on your hard drive or phone memory, never on our servers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if I clear my browser history or site data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you perform a full browser wipe that includes Cookies and other site data or offline storage, your notes will be erased. Use the built-in Backup JSON button or export important notes as .txt, .md, .html, or PDF before clearing your browser data."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I sync my notes across multiple devices?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Because NoteThePoint intentionally operates without a backend database or user accounts, automatic cross-device syncing does not occur. This deliberate design decision guarantees complete data isolation and immediate speed."
+              }
+            }
+          ]
         }
-      }
+      ]
     }
     </script>
     <style>

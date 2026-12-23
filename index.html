@@ -39,7 +39,9 @@
     <meta name="keywords" content="online notepad, free online notepad, free notes, browser notepad, secure notepad, rich text editor, privacy-first notes, no account notepad, lightweight notepad">
     <meta name="theme-color" content="#242424">
     <meta name="author" content="NoteThePoint">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="canonical" href="https://notethepoint.online/">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Summary">
     <title>Online Notepad - Free & Secure | NoteThePoint</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.json">
@@ -66,33 +68,114 @@
     <meta name="twitter:description" content="Use our free online notepad for distraction-free writing. A fast, secure, no-login rich-text editor with dark mode and offline storage.">
     <meta name="twitter:image" content="https://notethepoint.online/og-image.png">
 
-    <!-- JSON-LD Structured Data -->
+    <!-- JSON-LD Structured Data Graph -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "NoteThePoint Online Notepad",
-      "description": "A completely free online notepad offering a distraction-free rich-text editing experience directly in your browser. Features beautiful typography, instant dark mode, and offline IndexedDB saving with zero login restrictions.",
-      "url": "https://notethepoint.online",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "WebBrowser",
-      "browserRequirements": "Requires JavaScript. Works on Chrome, Safari, Firefox, Edge.",
-      "featureList": [
-        "Rich Text Editing",
-        "Dark Mode",
-        "True Offline PWA Support via Service Worker & IndexedDB",
-        "Export to TXT, Markdown, HTML, and JSON Backup",
-        "Import JSON Backups",
-        "Note Pinning & Instant Search",
-        "Keyboard Shortcuts",
-        "No Sign-Up or Login",
-        "Local-Only Note Privacy"
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://notethepoint.online/#website",
+          "url": "https://notethepoint.online/",
+          "name": "NoteThePoint",
+          "description": "Free, private, no-login browser notepad with offline IndexedDB storage, rich text editing, dark mode, and client-side export/backup.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://notethepoint.online/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://notethepoint.online/#organization",
+          "name": "NoteThePoint",
+          "url": "https://notethepoint.online/",
+          "logo": "https://notethepoint.online/favicon.svg",
+          "sameAs": [
+            "https://github.com/hellosreehari/NoteThePoint"
+          ],
+          "founder": {
+            "@type": "Person",
+            "name": "Sreehari A",
+            "url": "https://notethepoint.online/about.html",
+            "sameAs": "https://github.com/hellosreehari"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://notethepoint.online/#app",
+          "name": "NoteThePoint Online Notepad",
+          "description": "A completely free, open-source online notepad offering distraction-free rich-text editing directly in your browser. Features dark mode, true offline PWA reload via Service Worker and IndexedDB, note pinning, keyboard shortcuts, and export/backup to TXT, Markdown, HTML, JSON, and PDF with zero login required.",
+          "url": "https://notethepoint.online/",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "WebBrowser",
+          "browserRequirements": "Requires JavaScript. Works on Chrome, Safari, Firefox, Edge.",
+          "isAccessibleForFree": true,
+          "screenshot": "https://notethepoint.online/og-image.png",
+          "codeRepository": "https://github.com/hellosreehari/NoteThePoint",
+          "license": "https://opensource.org/licenses/MIT",
+          "author": { "@id": "https://notethepoint.online/#organization" },
+          "featureList": [
+            "Rich Text Editing",
+            "Dark Mode",
+            "True Offline PWA Support via Service Worker & IndexedDB",
+            "Export to TXT, Markdown, HTML, and JSON Backup",
+            "Import JSON Backups",
+            "Note Pinning & Instant Search",
+            "Keyboard Shortcuts (Ctrl/Cmd+K, Alt+N, Ctrl/Cmd+S)",
+            "No Sign-Up or Login",
+            "Local-Only Note Privacy"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://notethepoint.online/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Where are my notes actually stored?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your notes are stored directly on your personal device using your web browser's built-in IndexedDB database. Nothing is sent to our servers or stored in any remote cloud system."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will my notes still be here if I close the tab or computer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Browser IndexedDB is persistent storage. When you close the tab, exit your browser, or shut down your machine, your notes remain stored in your browser profile (on Safari, visit weekly or add to Home Screen to avoid ITP 7-day inactivity cleanup)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if I clear my browser history or site data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you perform a complete wipe of Cookies and Site Data in browser settings, your local browser storage will be emptied. Use the Backup JSON button or export notes as .txt, .md, .html, Copy, or Print to PDF before clearing your browser data."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use NoteThePoint without an internet connection?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Once loaded, NoteThePoint caches its core interface and editor libraries with a Service Worker (sw.js) and saves notes locally in IndexedDB, so you can reload, draft, format, search, and export notes even offline."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why is NoteThePoint completely free to use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Basic thinking and writing tools should be open, accessible, and respectful of user privacy. Hosting and maintenance are sustained through non-intrusive desktop-only display advertising rather than paywalls or selling note data."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
     <style>
@@ -1590,6 +1673,25 @@
             </div>
 
             <div class="landing-section">
+                <h2>Best Use Cases &amp; When to Choose Alternatives</h2>
+                <p>NoteThePoint is intentionally specialized so it stays fast and private:</p>
+                <div class="landing-features-grid">
+                    <div class="landing-feature-card">
+                        <h4>Best For</h4>
+                        <p>Instant no-login notes, private journaling, daily scratch buffers, locked-down work or Chromebook sessions, shared/public computers, offline travel drafting, and portable <code>.txt</code>/<code>.md</code>/<code>.html</code>/<code>.json</code> export.</p>
+                    </div>
+                    <div class="landing-feature-card">
+                        <h4>Choose Another Tool For</h4>
+                        <p>Automatic cross-device cloud sync (use Standard Notes, Simplenote, or Google Keep), sharing snippets via public/encrypted links (use PrivateBin, Pastebin, or eTextPad), or real-time team wikis (use Notion or Google Docs).</p>
+                    </div>
+                    <div class="landing-feature-card">
+                        <h4>Keyboard Shortcuts</h4>
+                        <p><code>Ctrl/Cmd+K</code> to search all notes, <code>Alt+N</code> to create a new note, <code>Ctrl/Cmd+S</code> to confirm local save, and <code>Esc</code> to close dialogs and the export menu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-section">
                 <h2>Frequently Asked Questions</h2>
                 <div class="faq-grid">
                     <div class="faq-item">
@@ -1598,19 +1700,19 @@
                     </div>
                     <div class="faq-item">
                         <h4>Will my notes still be here if I close the tab or computer?</h4>
-                        <p>Yes! Browser IndexedDB is persistent storage. When you close the tab, exit your browser, or shut down your machine, your notes remain securely stored in your browser profile.</p>
+                        <p>Yes. Browser IndexedDB is persistent storage. When you close the tab, exit your browser, or shut down your machine, your notes remain stored in your browser profile (on Safari, visit weekly or add to Home Screen to avoid ITP 7-day inactivity cleanup).</p>
                     </div>
                     <div class="faq-item">
                         <h4>What happens if I clear my browser history or site data?</h4>
-                        <p>If you perform a complete wipe of "Cookies and Site Data" in browser settings, your local browser storage will be emptied. We strongly recommend using the Print or Copy buttons to back up critical documents before clearing your browser data.</p>
+                        <p>If you perform a complete wipe of Cookies and Site Data in browser settings, your local browser storage will be emptied. Use the Backup JSON button or export notes as .txt, .md, .html, Copy, or Print to PDF before clearing your browser data.</p>
                     </div>
                     <div class="faq-item">
                         <h4>Can I use NoteThePoint without an internet connection?</h4>
-                        <p>Yes. Once loaded, NoteThePoint's core interface runs locally. Because storage is handled on your physical device, you can draft, format, and search notes even in airplane mode or during network outages.</p>
+                        <p>Yes. Once loaded, NoteThePoint caches its core interface and editor libraries with a Service Worker (sw.js) and saves notes locally in IndexedDB, so you can reload, draft, format, search, and export notes even offline.</p>
                     </div>
                     <div class="faq-item">
                         <h4>Why is NoteThePoint completely free to use?</h4>
-                        <p>We believe basic thinking and writing tools should be open, accessible, and respectful of user privacy. We sustain server hosting and maintenance through non-intrusive display advertising rather than paywalls or selling personal information.</p>
+                        <p>Basic thinking and writing tools should be open, accessible, and respectful of user privacy. Hosting and maintenance are sustained through non-intrusive desktop-only display advertising rather than paywalls or selling note data.</p>
                     </div>
                 </div>
             </div>
